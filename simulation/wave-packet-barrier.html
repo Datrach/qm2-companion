@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sóng gặp rào thế</title>
+<meta name="claude:search" content="Mô phỏng tương tác một bó sóng điện tử gặp rào thế hoặc hố thế, giải phương trình Schrödinger ngay trong trình duyệt. Người xem thay đổi năng lượng, chiều cao rào, bề dày rào và độ rộng bó sóng, xem sóng phản xạ, vân giao thoa và xuyên ngầm, rồi đo vị trí nhiều lần. Quantum tunnelling simulator, wave packet scattering.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04191b);--ink:light-dark(#0c2426,#e4f3f0);--mu:light-dark(#4c6668,#9dbab8);--sea:#06363a;--foam:#d8f3ec;--cor:light-dark(#c93a17,#ff7a5a);--line:light-dark(#c9d8d6,#1d4448)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-block:22px 14px}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.08;margin:0 0 6px}
+h2{font-size:21px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+.sea{background:var(--sea);color:var(--foam)}
+#w{display:block;width:100%;height:clamp(250px,40vw,400px)}
+#m{display:block;width:100%;height:120px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+button.p{background:#ff7a5a;border-color:#ff7a5a;color:#1c0a05}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #ff7a5a;outline-offset:2px}
+.bar{padding-block:12px}
+.bar label{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#ff7a5a}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px 40px;padding-block:24px}
+.s{display:block;margin-bottom:10px}.s span{display:flex;justify-content:space-between;gap:10px}.s b{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--cor);margin:0}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.k b{display:block;font-size:clamp(26px,4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}.k small,.n{font-size:14px;color:var(--mu)}
+  .n2{font-size:14px;margin:8px auto 0;max-width:1240px}
+#t{display:block;width:100%;height:210px;overflow:visible}#t text{font-size:13px;fill:var(--mu)}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px;max-width:64ch}
+.last{border-top:1px solid var(--line)}
+</style></head><body>
+<header class="in"><h1>Sóng gặp rào thế</h1>
+<p>Một điện tử được mô tả bằng một bó sóng đi từ trái sang phải. Phương trình Schrödinger được giải ngay trên máy của người đọc. Vùng sáng là mật độ xác suất |Ψ|².</p></header>
+<section class="sea"><canvas id="w" role="img" aria-label="Mật độ xác suất của bó sóng theo vị trí, cùng với rào thế"></canvas>
+<canvas id="m" role="img" aria-label="Mật độ xác suất theo vị trí và thời gian"></canvas>
+<p class="in n2">Dải phía dưới ghi lại cả quá trình, thời gian đi từ trên xuống. Các vân nằm ở nơi sóng tới và sóng phản xạ chồng lên nhau.</p>
+<div class="in bar row"><button class="p" id="run">Dừng</button><button id="re">Làm lại</button><button id="mid">Đến lúc có vân</button><button id="do">Đo 100 lần</button>
+<label><input type="checkbox" id="inc" checked>Sóng tới nếu không có rào</label><label><input type="checkbox" id="reo">Phần thực của Ψ</label></div></section>
+<main class="in">
+<div class="row" id="pre" style="padding-top:18px"></div>
+<div class="g">
+<section><h2>Thay đổi bài toán</h2>
+<label class="s"><span>Năng lượng của điện tử <b id="oE"></b></span><input type="range" id="E" min="1" max="10" step="0.1"></label>
+<label class="s"><span>Chiều cao của rào (âm là hố thế) <b id="oV"></b></span><input type="range" id="V" min="-10" max="15" step="0.1"></label>
+<label class="s"><span>Bề dày của rào <b id="oL"></b></span><input type="range" id="L" min="0.05" max="2" step="0.005"></label>
+<label class="s"><span>Độ rộng của bó sóng <b id="oS"></b></span><input type="range" id="S" min="0.5" max="3" step="0.01"></label>
+<p class="n" id="lam"></p></section>
+<section aria-live="off"><h2>Điện tử ở đâu?</h2>
+<div class="k"><div><b id="pl"></b><small>phía trước rào</small></div><div><b id="pb"></b><small>trong rào</small></div><div><b id="pr"></b><small>phía sau rào</small></div></div>
+<p id="note"></p><p id="cnt" class="n"></p></section>
+<section><h2>Xác suất truyền qua theo năng lượng</h2><svg id="t" role="img" aria-label="Đồ thị xác suất truyền qua của sóng phẳng theo năng lượng"></svg><p class="n" id="tn"></p></section>
+</div>
+<div class="g last">
+<section><h2>Vì sao ở giữa có nhiều đỉnh?</h2>
+<p>Phần đầu của bó sóng đã gặp rào và quay lại trong khi phần sau vẫn đang đi tới. Ở phía trước rào có đồng thời sóng tới và sóng phản xạ, nên chúng giao thoa với nhau.</p>
+<p>Hai đỉnh liên tiếp cách nhau nửa bước sóng. Đó không phải là nhiều hạt. Khi phần sau của bó sóng đã đi hết thì các đỉnh biến mất.</p></section>
+<section><h2>Các câu hỏi để thử</h2><ul>
+<li>Tăng năng lượng gấp bốn lần thì khoảng cách giữa các đỉnh thay đổi thế nào?</li>
+<li>Tăng bề dày của rào gấp đôi thì xác suất truyền qua giảm bao nhiêu lần?</li>
+<li>Khi năng lượng lớn hơn chiều cao của rào thì có còn sóng phản xạ không?</li>
+<li>Thay rào bằng hố thì điện tử có thể bị phản xạ bởi một lực hút không?</li>
+<li>Bó sóng càng hẹp thì kết quả càng khác với công thức của sóng phẳng. Vì sao?</li></ul></section>
+</div></main>
+<script>{
+const $=i=>document.getElementById(i),H=.0380998,HB=.6582120,N=4096,B=120,dx=B/N,dt=.006;
+const f=(x,n=1)=>x.toFixed(n).replace('.',',').replace('-','−'),pc=x=>x<.0005?'0%':f(100*x,x<.0995?1:0)+'%';
+const P=[['Hình trong sách',5,6.9,.205,.61],['Xuyên ngầm qua rào dày',5,6.5,.5,1.5],['Năng lượng cao hơn rào',7,5,.6,1.5],['Truyền qua hoàn toàn',7,5,.435,2.5],['Hố thế',2,-10,.3,1.2],['Không có rào',5,0,.2,1]];
+// biến đổi Fourier nhanh, cơ số 2
+const rv=new Uint16Array(N),co=new Float64Array(N/2),si=new Float64Array(N/2),lg=Math.log2(N);
+for(let i=0;i<N;i++){let r=0;for(let b=0;b<lg;b++)if(i>>b&1)r|=1<<lg-1-b;rv[i]=r}
+for(let i=0;i<N/2;i++){co[i]=Math.cos(2*Math.PI*i/N);si[i]=Math.sin(2*Math.PI*i/N)}
+function fft(a,b,s){for(let i=0;i<N;i++){const j=rv[i];if(j>i){let t=a[i];a[i]=a[j];a[j]=t;t=b[i];b[i]=b[j];b[j]=t}}
+ for(let z=2;z<=N;z*=2){const h=z/2,st=N/z;for(let i=0;i<N;i+=z)for(let j=0,k=0;j<h;j++,k+=st){const c=co[k],d=s*si[k],u=i+j,v=u+h,x=a[v]*c-b[v]*d,y=a[v]*d+b[v]*c;a[v]=a[u]-x;b[v]=b[u]-y;a[u]+=x;b[u]+=y}}}
+const X=i=>-B/2+i*dx,re=new Float64Array(N),im=new Float64Array(N),vc=new Float64Array(N),vs=new Float64Array(N),kc=new Float64Array(N),ks=new Float64Array(N);
+for(let i=0;i<N;i++){const k=2*Math.PI/B*(i<N/2?i:i-N),p=-H*k*k*dt/HB;kc[i]=Math.cos(p)/N;ks[i]=Math.sin(p)/N}
+let q={E:5,V:6.9,L:.205,S:.61},t=0,tE=1,x0=0,k0=1,XW=10,per=4,on=true,hits=[],top0=1,rowN=0;
+const TR=E=>{const V=q.V;if(E<=0)return 0;if(Math.abs(E-V)<1e-6)return 1/(1+E*q.L*q.L/H/4);const g=E-V,z=Math.sqrt(Math.abs(g)/H)*q.L,s=g>0?Math.sin(z):Math.sinh(z);return 1/(1+V*V*s*s/(4*E*Math.abs(g)))};
+function reset(){const{E,V,L,S}=q;k0=Math.sqrt(E/H);x0=-(4.2*S+L/2+1);XW=Math.max(-x0+3*S,6);const v=2*H*k0/HB;tE=(-x0+XW*.62)/v;per=Math.max(1,Math.round(tE/dt/420));t=0;hits=[];rowN=0;
+ let n=0;for(let i=0;i<N;i++){const x=X(i),g=Math.exp(-((x-x0)**2)/(4*S*S));re[i]=g*Math.cos(k0*x);im[i]=g*Math.sin(k0*x);n+=g*g*dx;
+  // tỉ phần của ô lưới nằm trong rào, để bề dày thay đổi liên tục
+  const w=Math.max(0,Math.min(1,(L/2-Math.abs(x))/dx+.5)),p=-V*w*dt/HB;vc[i]=Math.cos(p);vs[i]=Math.sin(p)}
+ n=Math.sqrt(n);for(let i=0;i<N;i++){re[i]/=n;im[i]/=n}top0=1/(S*Math.sqrt(2*Math.PI));
+ const c=$('m').getContext('2d');c.clearRect(0,0,$('m').width,$('m').height);$('cnt').textContent='Bấm “Đo 100 lần” để lặp lại phép đo vị trí với 100 điện tử giống nhau.';panel()}
+function step(){for(let i=0;i<N;i++){const a=re[i],b=im[i];re[i]=a*vc[i]-b*vs[i];im[i]=a*vs[i]+b*vc[i]}
+ fft(re,im,-1);for(let i=0;i<N;i++){const a=re[i],b=im[i];re[i]=a*kc[i]-b*ks[i];im[i]=a*ks[i]+b*kc[i]}fft(re,im,1);t+=dt}
+const free=x=>{const S=q.S,b=H*t/(HB*S*S),s=S*Math.sqrt(1+b*b);return Math.exp(-((x-x0-2*H*k0/HB*t)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI))};
+function size(c){const r=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h;return[r,true]}return[r,false]}
+function draw(){const c=$('w'),[r]=size(c),g=c.getContext('2d'),W=c.width/r,h=c.height/r;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,h);
+ const base=h-34,sx=x=>(x+XW)/(2*XW)*W,ys=(base-26)/(top0*3.7),em=Math.max(q.E,q.V,1),ey=.5*(base-26)/em;g.font='14px "Be Vietnam Pro",sans-serif';
+ const a=sx(-q.L/2),b=Math.max(sx(q.L/2),a+2);if(q.V>0){g.fillStyle='#ff7a5acc';g.fillRect(a,base-q.V*ey,b-a,q.V*ey)}else if(q.V<0){g.fillStyle='#ff7a5a55';g.fillRect(a,0,b-a,base);g.fillStyle='#ff7a5a';g.fillRect(a,base,b-a,6)}
+ g.strokeStyle='#ff7a5a';g.setLineDash([2,5]);g.beginPath();g.moveTo(0,base-q.E*ey);g.lineTo(W,base-q.E*ey);g.stroke();g.setLineDash([]);g.fillStyle='#ffb39f';g.fillText('năng lượng '+f(q.E)+' eV',12,base-q.E*ey-6);
+ if(q.V){g.textAlign=b+130>W?'right':'left';g.fillText((q.V>0?'rào ':'hố ')+f(Math.abs(q.V))+' eV',b+6,q.V>0?Math.max(16,base-q.V*ey+4):18);g.textAlign='left'}
+ const i0=Math.max(0,Math.floor((-XW+B/2)/dx)),i1=Math.min(N-1,Math.ceil((XW+B/2)/dx));
+ g.beginPath();g.moveTo(0,base);for(let i=i0;i<=i1;i++)g.lineTo(sx(X(i)),base-(re[i]**2+im[i]**2)*ys);g.lineTo(W,base);g.closePath();g.fillStyle='#d8f3ecb8';g.fill();g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke();
+ if($('inc').checked){g.strokeStyle='#8fd6c6';g.setLineDash([6,5]);g.beginPath();for(let p=0;p<=W;p+=2){const y=base-free(p/W*2*XW-XW)*ys;p?g.lineTo(p,y):g.moveTo(p,y)}g.stroke();g.setLineDash([])}
+ if($('reo').checked){const m=base*.42,a0=Math.sqrt(top0);g.strokeStyle='#ffd9ce';g.lineWidth=1.2;g.beginPath();for(let i=i0;i<=i1;i++){const y=m-re[i]/a0*base*.2;i>i0?g.lineTo(sx(X(i)),y):g.moveTo(sx(X(i)),y)}g.stroke()}
+ g.fillStyle='#ff7a5a';for(const[x,u]of hits){g.beginPath();g.arc(sx(x),base-4-u*46,3,0,7);g.fill()}
+ g.strokeStyle='#d8f3ec88';g.lineWidth=1;g.beginPath();g.moveTo(0,base+.5);g.lineTo(W,base+.5);g.stroke();g.fillStyle='#d8f3ec';g.textAlign='center';
+ const st=XW>12?5:XW>7?4:2;for(let x=-Math.floor(XW/st)*st;x<=XW;x+=st){const p=sx(x);if(p<22||p>W-60)continue;g.fillRect(p,base,1,5);g.fillText(f(x,0),p,base+21)}g.textAlign='right';g.fillText('x (nm)',W-10,base+21);g.fillText('t = '+f(t)+' fs',W-12,20);g.textAlign='left'}
+function map(){const c=$('m'),[r,ch]=size(c),g=c.getContext('2d'),W=c.width,h=c.height,y0=Math.floor(rowN),y1=Math.min(h,t/tE*h);if(y1<=y0)return;const n=Math.floor(y1)-y0;if(n<1)return;
+ const d=g.createImageData(W,n);for(let p=0;p<W;p++){const i=Math.max(0,Math.min(N-1,Math.round((p/W*2*XW-XW+B/2)/dx))),a=Math.min(1,(re[i]**2+im[i]**2)/(top0*2.4))**.6;for(let j=0;j<n;j++){const o=4*(j*W+p);d.data[o]=216;d.data[o+1]=243;d.data[o+2]=236;d.data[o+3]=255*a}}
+ g.putImageData(d,0,y0);rowN=y0+n;g.fillStyle='#ff7a5a66';g.fillRect((XW-q.L/2)/(2*XW)*W,y0,Math.max(1,q.L/(2*XW)*W),n);}
+function probs(){let l=0,b=0,r=0;for(let i=0;i<N;i++){const p=(re[i]**2+im[i]**2)*dx,x=X(i);if(x<-q.L/2)l+=p;else if(x>q.L/2)r+=p;else b+=p}return[l,b,r]}
+function meanT(){const s=1/(2*q.S);let a=0,n=0;for(let j=-40;j<=40;j++){const k=k0+j*s/10;if(k<=0)continue;const w=Math.exp(-((j/10)**2)/2);a+=w*TR(H*k*k);n+=w}return a/n}
+function nums(){const[l,b,r]=probs();$('pl').textContent=pc(l);$('pb').textContent=pc(b);$('pr').textContent=pc(r);
+ const v=2*H*k0/HB,z=-x0/v,w=2*q.S/v;$('note').textContent=t<z-w?'Bó sóng đang đi đến rào.':t<z+w*1.1?(q.V?'Sóng tới và sóng phản xạ đang chồng lên nhau ở phía trước rào.':'Không có rào nên không có sóng phản xạ và không có vân.'):t<tE?'Bó sóng đã rời khỏi rào.':'Mô phỏng đã xong. Mỗi phép đo chỉ thấy điện tử ở một phía, không bao giờ thấy nửa điện tử.'}
+function panel(){for(const k in q)$(k).value=q[k];$('oE').textContent=f(q.E)+' eV';$('oV').textContent=f(q.V)+' eV';$('oL').textContent=f(q.L,3)+' nm';$('oS').textContent=f(q.S,2)+' nm';
+ $('lam').textContent='Bước sóng '+f(2*Math.PI/k0,2)+' nm, các đỉnh cách nhau '+f(Math.PI/k0,2)+' nm.';
+ [...$('pre').children].forEach((b,i)=>b.setAttribute('aria-pressed',['E','V','L','S'].every((k,j)=>Math.abs(q[k]-P[i][j+1])<1e-9)));chart()}
+function chart(){const s=$('t'),W=s.clientWidth||320,h=210,l=44,b=34,M=15,sx=e=>l+e/M*(W-l-8),sy=v=>h-b-v*(h-b-12),k=1/(2*q.S),e1=H*Math.max(0,k0-k)**2,e2=Math.min(M,H*(k0+k)**2);let d='';for(let i=1;i<=300;i++)d+=(i>1?'L':'M')+sx(i*M/300).toFixed(1)+' '+sy(TR(i*M/300)).toFixed(1);
+ s.innerHTML=`<rect x="${sx(e1)}" y="${sy(1)}" width="${sx(e2)-sx(e1)}" height="${sy(0)-sy(1)}" fill="var(--cor)" opacity=".18"/>`+[0,.5,1].map(v=>`<line x1="${l}" x2="${W-8}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${l-6}" y="${sy(v)+4}" text-anchor="end">${v*100}%</text>`).join('')+[0,5,10,15].map(e=>`<text x="${sx(e)}" y="${h-14}" text-anchor="${e==15?'end':'middle'}">${e}${e==15?' eV':''}</text>`).join('')+(q.V>0?`<line x1="${sx(q.V)}" x2="${sx(q.V)}" y1="${sy(0)}" y2="${sy(1)}" stroke="var(--mu)" stroke-dasharray="3 4"/>`:'')+`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.2"/><circle cx="${sx(q.E)}" cy="${sy(TR(q.E))}" r="6" fill="var(--cor)"/>`;
+ $('tn').textContent='Sóng phẳng có đúng năng lượng này truyền qua '+pc(TR(q.E))+'. Bó sóng chứa nhiều năng lượng (dải màu), trung bình là '+pc(meanT())+'.'+(q.V>0?' Đường đứt là chiều cao của rào.':'')}
+function shots(n){const c=[];let s=0;for(let i=0;i<N;i++)c.push(s+=(re[i]**2+im[i]**2)*dx);let l=0,b=0,r=0;hits=[];for(let j=0;j<n;j++){const u=Math.random()*s;let a=0,z=N-1;while(a<z){const m=a+z>>1;c[m]<u?a=m+1:z=m}const x=X(a);hits.push([x,Math.random()]);x<-q.L/2?l++:x>q.L/2?r++:b++}
+ $('cnt').textContent=`Đo ${n} điện tử lúc t = ${f(t)} fs thì thấy ${l} ở phía trước, ${b} ở trong và ${r} ở phía sau rào. Bấm lần nữa để có một mẫu khác.`}
+function go(v){on=v;$('run').textContent=v?'Dừng':'Chạy'}
+function adv(to){while(t<to){for(let i=0;i<per&&t<to;i++)step();map()}}
+$('pre').innerHTML=P.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+$('pre').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;const p=P[i];q={E:p[1],V:p[2],L:p[3],S:p[4]};reset();go(true)});
+for(const k of['E','V','L','S'])$(k).addEventListener('input',e=>{q[k]=+e.target.value;reset();go(true)});
+$('run').addEventListener('click',()=>{if(!on&&t>=tE)reset();go(!on);if(on)hits=[]});
+$('re').addEventListener('click',()=>{reset();go(true)});
+$('mid').addEventListener('click',()=>{const z=-x0/(2*H*k0/HB);reset();size($('m'));adv(z);go(false);draw();nums()});
+$('do').addEventListener('click',()=>{go(false);shots(100);draw()});
+for(const k of['inc','reo'])$(k).addEventListener('change',draw);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>q);
+function boot(d){if(d&&typeof d.E==='number')q=d;reset();size($('m'));const z=-x0/(2*H*k0/HB);if(matchMedia('(prefers-reduced-motion:reduce)').matches){adv(z);go(false)}else adv(z*.45);draw();nums();
+ let n=0;(function loop(){if(on){if(size($('m'))[1])rowN=0;for(let i=0;i<per&&t<tE;i++)step();map();draw();if(n++%4===0||t>=tE)nums();if(t>=tE)go(false)}requestAnimationFrame(loop)})();
+ const ro=new ResizeObserver(()=>{draw();chart()});ro.observe(document.body)}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+window.__mp={adv,probs,meanT,TR,get q(){return q},set q(v){q=v},reset,get tE(){return tE}};
+}</script></body></html>
