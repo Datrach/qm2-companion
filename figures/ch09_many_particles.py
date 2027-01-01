@@ -8,15 +8,18 @@ def mt(ax, p, q, c="k", lw=1.2, ms=8, **k):
 def trong(ax, x, y):
     ax.set_xlim(*x); ax.set_ylim(*y); ax.axis("off")
 def figHaiHat():
-    fig, A = plt.subplots(1, 3, figsize=(100*MM, 38*MM), sharey=True); x = np.linspace(0, 1, 301); X, Y = np.meshgrid(x, x)
+    from matplotlib.colors import ListedColormap, BoundaryNorm
+    fig, A = plt.subplots(1, 3, figsize=(108*MM, 42*MM), sharey=True); x = np.linspace(0, 1, 401); X, Y = np.meshgrid(x, x)
     f = lambda n, t: np.sqrt(2)*np.sin(n*np.pi*t)
-    for ax, s, t, d in zip(A, (0, 1, -1), ("(a) phân biệt được", "(b) boson", "(c) fermion"), ("0,32", "0,20", "0,41")):
+    muc = np.array([0, .5, 1, 2, 3, 4, 5]); mau = ["#FFFFFF", "#D5E8F3", "#8FC0DE", "#1F6C9E", "#F2B8AE", "#C8402F"]      # mỗi khoảng giữa hai mức một màu
+    cm, nr = ListedColormap(mau), BoundaryNorm(muc, 6)
+    for ax, s, t in zip(A, (0, 1, -1), ("(a) phân biệt được", "(b) boson", "(c) fermion")):
         P = (f(1, X)*f(2, Y)+s*f(1, Y)*f(2, X))**2/(1+s*s)
-        im = ax.pcolormesh(X, Y, P, cmap=MOTDAU, vmin=0, vmax=7.0, shading="gouraud", rasterized=True)
-        ax.plot([0, 1], [0, 1], c=DO, lw=.8, ls=(0, (4, 2))); ax.set_aspect("equal"); ax.set_title(t, fontsize=8.5)
+        im = ax.contourf(X, Y, P, levels=muc, cmap=cm, norm=nr); ax.contour(X, Y, P, levels=muc[1:-1], colors="k", linewidths=.45)
+        ax.plot([0, 1], [0, 1], c="k", lw=.8, ls=(0, (4, 2))); ax.set_aspect("equal"); ax.set_title(t, fontsize=8.5)
         ax.set_xticks([0, .5, 1], ["0", "0,5", "1"]); ax.set_yticks([0, .5, 1], ["0", "0,5", "1"]); ax.set_xlabel("$x_1/a$")
         for q in ax.spines.values(): q.set_visible(True)
-    A[0].set_ylabel("$x_2/a$"); cb = fig.colorbar(im, ax=A, shrink=.8, pad=.02, ticks=[0, 2, 4, 6]); cb.set_label(r"$|\psi(x_1,x_2)|^2a^2$", fontsize=8); cb.ax.tick_params(labelsize=7.5)
+    A[0].set_ylabel("$x_2/a$"); cb = fig.colorbar(im, ax=A, shrink=.9, pad=.02, spacing="uniform", ticks=muc); cb.ax.set_yticklabels(["0", "0,5", "1", "2", "3", "4", "5"]); cb.set_label(r"$|\psi(x_1,x_2)|^2a^2$", fontsize=8); cb.ax.tick_params(labelsize=7.5)
     luu(fig, "ch1/figHaiHat.pdf")
 def figGtoSto():
     fig, ax = plt.subplots(figsize=(68*MM, 48*MM)); r = np.linspace(0, 4, 500)

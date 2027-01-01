@@ -138,7 +138,7 @@ def figHTermSymbol():
         ax.plot([X0, X1], [y, y], c="k", lw=1.2); ax.text(X0-.12, y, ten, ha="right", va="center")
         for yy, x, t, c, tren in con:
             ax.plot([X1, x], [y, yy], c=XAM, lw=.5, ls=(0, (3, 2)), zorder=1); ax.plot([x, x+1.35], [yy, yy], c=c, lw=1.3, zorder=3)
-            ax.text(x+(1.42 if tren < 9 else .95), yy+(tren if tren < 9 else -.06), t, va="center" if tren < 9 else "top", ha="left" if tren < 9 else "center", fontsize=8, zorder=4)
+            ax.text(x+(1.48 if tren < 9 else .95), yy+(tren if tren < 9 else -.06), t, va="center" if tren < 9 else "top", ha="left" if tren < 9 else "center", fontsize=8, zorder=4)
     S = lambda L, J: rf"$^2\mathrm{{{L}}}_{{{J}}}$"
     # độ dịch trong mỗi n tỉ lệ với n/(J+1/2) - 3/4, tức 9:3:1 với n = 3 và 5:1 với n = 2; mỗi n có hệ số phóng to riêng
     d = lambda n, J: n/(J+.5)-.75
@@ -147,9 +147,9 @@ def figHTermSymbol():
     a1, a2 = y2-k2*d(2, .5), y2-k2*d(2, 1.5); muc(y2, "$n=2$", [(a1, 2.1, S("S", "1/2"), XANH, 0), (a1, 4.6, S("P", "1/2"), LUC, 0), (a2, 4.6, S("P", "3/2"), LUC, -.05)])
     b1, b2, b3 = (y3-k3*d(3, J) for J in (.5, 1.5, 2.5))
     muc(y3, "$n=3$", [(b1, 2.1, S("S", "1/2"), XANH, 0), (b1, 4.6, S("P", "1/2"), LUC, 9), (b2, 4.6, S("P", "3/2"), LUC, 9), (b2, 7.1, S("D", "3/2"), DO, -.05), (b3, 7.1, S("D", "5/2"), DO, .07)])
-    mt(ax, (8.25, b3), (5.8, a2), DO, 1.0, 7); mt(ax, (7.75, b2), (5.5, a2), DO, 1.0, 7); mt(ax, (7.2, b2), (4.7, a1), DO, 1.0, 7)
+    for x, d, c in ((5.92, b3, a2), (5.63, b2, a2), (4.68, b2, a1)): mt(ax, (x+1.05*(d-c), d), (x, c), DO, 1.0, 7)      # ba mũi tên cùng độ dốc nên song song
     ax.text(7.35, 2.25, r"H$_\alpha$", color=DO, fontsize=8.5)
-    ax.annotate("", (6.85, a2), (6.85, a1), arrowprops=dict(arrowstyle="<->", lw=.7, shrinkA=0, shrinkB=0)); ax.text(6.98, (a1+a2)/2, r"$4{,}5\cdot10^{-5}$ eV", va="center", fontsize=8)
+    ax.annotate("", (7.0, a2), (7.0, a1), arrowprops=dict(arrowstyle="<->", lw=.7, shrinkA=0, shrinkB=0)); ax.text(7.12, (a1+a2)/2, r"$4{,}5\cdot10^{-5}$ eV", va="center", fontsize=8)
     for x, t in ((X0+.6, "Bohr"), (2.78, "$l=0$"), (5.28, "$l=1$"), (7.78, "$l=2$")): ax.text(x, 3.92, t, ha="center", fontsize=8.5)
     mt(ax, (-1.45, -.3), (-1.45, 4.0), "k", .8, 7); ax.text(-1.45, 4.08, "$E$", ha="center", va="bottom")
     ax.set_xlim(-1.6, 9.35); ax.set_ylim(-.35, 4.35); ax.axis("off"); cat(fig, "ch1/figHTermSymbol.pdf")
