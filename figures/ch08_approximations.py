@@ -248,13 +248,6 @@ def figNmrSpinFlip():
         if i == 2: spin(x+.45, .72, True, XANH); mt(ax, (x+1.0, 1.96), (x+1.0, .05), "k", 1.1); mt(ax, (x+1.15, 1.0), (x+1.75, 1.0), VANG, 2.2, 9); ax.text(x+1.85, 1.0, "nhiệt cho\nmôi trường", va="center", fontsize=7, linespacing=1.15)
     mt(ax, (-.55, .1), (-.55, 1.7), XAM, 1.2); ax.text(-.65, .9, r"$\mathbf{B}_0$", ha="right", va="center", color=XAM)
     trong(ax, (-1.3, 10.6), (-.12, 4.2)); luu(fig, "ch1/figNmrSpinFlip.pdf")
-def figTuoiTho():
-    fig, ax = plt.subplots(figsize=(.84*RONG, .40*RONG)); D = [(1.595e-9, "hydrogen 2p", 1, XANH), (.1215, "hydrogen 2s", 1, XANH), (118, r"strontium $^3$P$_0$", -1, XANH), (3.49e14, "hydrogen, vạch 21 cm", 1, XANH), (2.95e-7, r"$^{212}$Po", -1, DO), (1.2e7, r"$^{210}$Po", -1, DO), (4.43e17, r"$^{232}$Th", -1, DO), (1.6e-11, "nguyên tử\nRutherford", -1, XAM)]
-    ax.axhline(0, c="k", lw=.8); ax.set_xscale("log"); ax.set_xlim(1e-12, 1e20); ax.set_ylim(-1.5, 1.5); ax.set_yticks([]); ax.spines["left"].set_visible(False)
-    H = {"hydrogen 2p": .55, "hydrogen 2s": .55, "hydrogen, vạch 21 cm": .55, r"strontium $^3$P$_0$": .95, r"$^{212}$Po": .5, r"$^{210}$Po": .5, r"$^{232}$Th": .5, "nguyên tử\nRutherford": .5}
-    for x, t, s, c in D: ax.plot([x, x], [0, s*H[t]], c=c, lw=.7); ax.plot(x, 0, "o" if c == XANH else ("s" if c == DO else "D"), c=c, ms=4.5, zorder=5); ax.text(x*(12 if "21" in t and "cm" in t else 1), s*(H[t]+.06), t, ha="right" if "cm" in t else "center", va="bottom" if s > 0 else "top", fontsize=7.5, color=c)
-    ax.axvline(4.35e17, c=XAM, lw=.7, ls=(0, (3, 2)), ymin=.5, ymax=.90); ax.text(4.35e17, 1.27, "tuổi vũ trụ", ha="center", va="bottom", fontsize=7.5, color=XAM)
-    ax.set_xticks([1e-9, 1e-6, 1e-3, 1, 1e3, 1e6, 1e9, 1e12, 1e15, 1e18]); ax.minorticks_off(); ax.set_xlabel("Thời gian sống hoặc chu kì bán rã (s)"); luu(fig, "ch1/figTuoiTho.pdf")
 if __name__ == "__main__":
     F = {k: v for k, v in globals().items() if k.startswith("fig") and callable(v)}
     for k in sys.argv[1:] or [f for f in F if f not in ("figPhotonEmAb", "figWkbAlpha")]: F[k]()

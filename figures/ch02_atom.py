@@ -59,24 +59,6 @@ def xoan_oc():
     for ax, s in ((a, "(a)"), (b, "(b)")): ax.set_title(s, loc="left")
     luu(fig, "ch1/figXoanOc.pdf")
 
-def thoi_gian_song():
-    """Mạch câu hỏi của cuốn sách: một vật tồn tại được bao lâu, trên thang log (giây)."""
-    nam = 3.156e7
-    ds = [("nguyên tử hydrogen cổ điển", 1.56e-11, "2", 1), ("hydrogen ở trạng thái 2p", 1.6e-9, "8", 0), ("poloni-212".replace("poloni", "polonium"), 3e-7, "4, 8", 0),
-          ("qubit siêu dẫn", 1e-4, "12", 0), ("trạng thái trên của vạch 21 cm", 1.1e7*nam, "8", 0), ("Mặt Trời chỉ nhờ hấp dẫn", 3.1e7*nam, "1", 1),
-          ("uranium-238", 4.47e9*nam, "4, 8", 0), ("Mặt Trời nhờ phản ứng hạt nhân", 1e10*nam, "4", 0)]
-    fig, a = plt.subplots(figsize=(4.35, 2.3)); n = len(ds)
-    for i, (ten, t, ch, sai) in enumerate(ds):
-        y = n-1-i; m = DO if sai else XANH
-        a.plot([1e-13, t], [y, y], color="#DDDDDD", lw=.7, zorder=0); a.plot(t, y, "o", ms=6, color=m, mfc="white" if sai else m, mew=1.4)
-        a.text(3e-14, y, ten, ha="right", va="center", fontsize=8); a.text(3e20, y, ch, ha="center", va="center", fontsize=8)
-    a.text(3e20, n-.25, "chương", ha="center", va="bottom", fontsize=7.5, color=XAM)
-    a.set_xscale("log"); a.set(xlim=(1e-13, 1e19), ylim=(-.6, n-.4)); a.set_yticks([]); a.spines["left"].set_visible(False)
-    T = [1e-12, 1e-6, 1, nam*1e0, nam*1e6, nam*1e9]
-    a.set_xticks(T); a.set_xticklabels(["1 ps", "1 µs", "1 s", "1\nnăm", "triệu\nnăm", "tỉ\nnăm"], fontsize=7.2); a.minorticks_off()
-    a.legend(handles=[Line2D([], [], marker="o", ls="", color=DO, mfc="white", mew=1.4, label="theo vật lí cổ điển"), Line2D([], [], marker="o", ls="", color=XANH, label="đo được hoặc tính theo cơ học lượng tử")], loc="upper center", bbox_to_anchor=(.32, -.24), ncol=2, columnspacing=1.2, handletextpad=.2)
-    luu(fig, "ch1/figThoiGianSong.pdf")
-
 def tuong_ung():
     fig, a = plt.subplots(figsize=(2.6, 1.7)); n = np.unique(np.round(np.logspace(np.log10(2), 3, 60)))
     q = (1/(n-1)**2-1/n**2)/(2/n**3); a.semilogx(n, q, "o", color=XANH, ms=3.2); a.axhline(1, color=DO, lw=1, ls="--")
@@ -91,6 +73,10 @@ def tan_xa():
     a.add_patch(plt.Circle((0, 0), 1, fc=DON, ec=DO, lw=.8)); th = np.linspace(0, 2*np.pi, 200)
     for y in np.linspace(-.75, .75, 6):
         a.annotate("", (1.75, y*1.03), (-1.7, y), arrowprops=dict(arrowstyle="-|>", color=XANH, lw=1, mutation_scale=7, shrinkA=0, shrinkB=0))
+    # cùng cách vẽ nguyên tử Thomson như hình 2.2(a): điện tử nằm trong khối cầu tích điện dương
+    for g, r in [(90, .355), (210, .355), (330, .355)]+[(g, .742) for g in range(30, 360, 60)]:
+        a.plot(r*np.cos(np.radians(g)), r*np.sin(np.radians(g)), "o", ms=4.2, mfc=XANH, mec="white", mew=.5, zorder=4)
+    for g in range(0, 360, 60): a.text(.6*np.cos(np.radians(g)), .6*np.sin(np.radians(g)), "+", color=DO, ha="center", va="center", fontsize=8, zorder=4)
     a.set(xlim=(-1.8, 1.9), ylim=(-1.25, 1.25)); a.set_aspect("equal"); a.axis("off"); a.text(0, -1.28, "bán kính cỡ $10^{-10}$ m", ha="center", va="top", fontsize=7.5)
     from scipy.integrate import solve_ivp
     for p in (-1.2, -.5, -.12, .12, .5, 1.2):     # tham số va chạm theo đơn vị d = 2Ze²/(4πε0 E)
@@ -104,4 +90,4 @@ def tan_xa():
     luu(fig, "ch1/figTanXaAlpha.pdf")
 
 if __name__ == "__main__":
-    muc_nang_luong(); xoan_oc(); thoi_gian_song(); tuong_ung(); tan_xa()
+    muc_nang_luong(); xoan_oc(); tuong_ung(); tan_xa()

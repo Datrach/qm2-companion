@@ -14,22 +14,23 @@ Bản hiện nay là bản dự thảo, tác giả sẽ kiểm tra lại toàn b
 | `images/` | Ảnh của các hình do tác giả vẽ. Hình lấy từ nguồn khác không có ở đây. |
 | `examples/worked-examples.pdf` | 59 ví dụ có lời giải trong sách. |
 | `examples/python/` | Tám chương trình Python ngắn được in trong sách và một chương trình về ma trận của moment động lượng. Tên tệp cho biết chương. |
-| `solutions/exercises-and-solutions.pdf` | Toàn bộ 129 bài tập và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
+| `solutions/exercises-and-solutions.pdf` | Toàn bộ 129 bài tập, nguồn của từng bài và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
+| `ai_tasks/` | Chương trình mẫu cho các khung *Làm việc với AI* của 13 chương, mỗi chương trình in ra các phép tự kiểm tra nêu trong sách. |
 | `teaching/teaching-plan.md` | Lộ trình giảng dạy cho học phần 45 tiết và 60 tiết, thứ tự phụ thuộc của các chương và gợi ý đánh giá. |
 
-## Cài đặt và chạy
+## Chạy trực tuyến
 
-Cần Python 3.10 trở lên.
+Không cần cài đặt gì trên máy.
+Mở [Google Colab](https://colab.research.google.com), tạo một sổ tay mới, chép các dòng sau vào một ô rồi bấm nút chạy.
 
-```bash
-python -m pip install -r requirements.txt
-python checks/check_answers.py      # in các đáp số để so sánh với lời giải
-python examples/python/ch04_wave_packet_barrier.py   # một chương trình in trong sách
-python figures/ch05_hydrogen.py    # vẽ lại các hình của chương 5
+```
+!git clone https://github.com/Datrach/qm2-companion
+%cd qm2-companion
+!python checks/check_answers.py      # in các đáp số để so sánh với lời giải
+!python figures/ch05_hydrogen.py     # vẽ các hình của chương 5 vào thư mục fig/ch1
 ```
 
-Hình được ghi vào thư mục `fig/ch1/` của kho, dưới dạng PDF.
-Nếu máy không có phông TeX Gyre Pagella, chương trình vẫn chạy và dùng phông mặc định của matplotlib.
+Các chương trình của chương 9 và chương 13 trong `ai_tasks/` cần thêm dòng `!pip install pyscf qutip`.
 
 ## Tự kiểm tra một kết quả
 
@@ -46,8 +47,6 @@ Khi thấy kết quả khác với sách, hãy mở một mục trong thẻ *Iss
 ## Trích dẫn
 
 Nguyễn Hoàng Hải, *Cơ học lượng tử: từ nguyên lí đến nguyên tử*, NXB Đại học Quốc gia Hà Nội.
-
-Các câu lệnh Matlab của lần xuất bản thứ nhất (2022): <http://dx.doi.org/10.13140/RG.2.2.26614.57924>
 
 ## Tác giả
 
