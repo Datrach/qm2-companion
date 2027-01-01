@@ -1,0 +1,10 @@
+import numpy as np, matplotlib.pyplot as plt
+u = np.linspace(-25, 25, 501)
+y, z = np.meshgrid(u, u)
+r = np.hypot(y, z)
+psi = np.sqrt(2/np.pi)/81*(6 - r)*y*np.exp(-r/3)
+fig, ax = plt.subplots(1, 2)
+ax[0].contourf(y, z, psi, 40, cmap="RdBu")
+ax[0].contour(y, z, psi, [0], linestyles=":")
+ax[1].contourf(y, z, r**2*psi**2, 40, cmap="Blues")
+plt.show()

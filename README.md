@@ -8,11 +8,13 @@ Bản hiện nay là bản dự thảo, tác giả sẽ kiểm tra lại toàn b
 | Thư mục | Nội dung |
 |---|---|
 | `figures/` | Chương trình Python vẽ các hình trong sách. Tên tệp cho biết chương, ví dụ `ch05_hydrogen.py`. Kiểu chữ và màu chung nằm ở `figure_style.py`. |
-| `images/` | Các hình đã vẽ xong của sách, dạng PDF, màu RGB. Phần lớn được vẽ bằng các chương trình ở `figures/`, tên tệp trùng với tên trong chương trình. |
 | `figures/ch10_element_data.csv` | Bán kính cộng hoá trị, năng lượng ion hoá, ái lực điện tử, độ âm điện, cấu hình điện tử và nguồn gốc của 118 nguyên tố, kèm nguồn số liệu ở dòng đầu. |
 | `checks/check_answers.py` | Tính lại đáp số bằng số của nhiều bài tập, in theo thứ tự chương. |
 | `simulation/wave-packet-barrier.html` | Mô phỏng một bó sóng gặp hàng rào thế. Mở bằng trình duyệt, không cần cài đặt. |
-| `solutions/exercises-and-solutions.pdf` | Toàn bộ bài tập và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
+| `images/` | Ảnh của các hình do tác giả vẽ. Hình lấy từ nguồn khác không có ở đây. |
+| `examples/worked-examples.pdf` | 61 ví dụ có lời giải trong sách. |
+| `examples/python/` | Chín chương trình Python ngắn được in trong sách. Tên tệp cho biết chương. |
+| `solutions/exercises-and-solutions.pdf` | Toàn bộ 173 bài tập và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
 | `teaching/teaching-plan.md` | Lộ trình giảng dạy cho học phần 45 tiết và 60 tiết, thứ tự phụ thuộc của các chương và gợi ý đánh giá. |
 
 ## Cài đặt và chạy
@@ -22,6 +24,7 @@ Cần Python 3.10 trở lên.
 ```bash
 python -m pip install -r requirements.txt
 python checks/check_answers.py      # in các đáp số để so sánh với lời giải
+python examples/python/ch04_wave_packet_barrier.py   # một chương trình in trong sách
 python figures/ch05_hydrogen.py    # vẽ lại các hình của chương 5
 ```
 
@@ -46,4 +49,8 @@ Nguyễn Hoàng Hải, *Cơ học lượng tử: từ nguyên lí đến nguyên
 
 Các câu lệnh Matlab của lần xuất bản thứ nhất (2022): <http://dx.doi.org/10.13140/RG.2.2.26614.57924>
 
-<!-- Tác giả bổ sung: giấy phép sử dụng mã nguồn, ORCID, địa chỉ ResearchGate và Google Scholar -->
+## Tác giả
+
+Nguyễn Hoàng Hải: [ORCID 0000-0002-5576-7116](https://orcid.org/0000-0002-5576-7116), [ResearchGate](https://www.researchgate.net/profile/Hai-Nguyen-274)
+
+<!-- Tác giả bổ sung: giấy phép sử dụng mã nguồn, địa chỉ Google Scholar -->

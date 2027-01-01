@@ -1,4 +1,4 @@
-"""Kiểm số cho các bài tập mới. Mỗi dòng in ra ứng với một đáp số trong bai-tap.tex."""
+"""Tính lại đáp số bằng số của các bài tập và ví dụ, in theo thứ tự chương. So sánh với solutions/exercises-and-solutions.pdf. Một số dòng ứng với bài đã bỏ khỏi sách."""
 import numpy as np
 from scipy.constants import h,hbar,c,k,e,m_e,m_p,m_n,u,epsilon_0 as eps,alpha,G,g,physical_constants as pc,N_A
 from scipy.optimize import brentq,minimize,minimize_scalar
