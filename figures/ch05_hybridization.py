@@ -72,38 +72,32 @@ def thuy(ax, e, w, mau, sang, zorder, dai=1.0, mu=4, luoi=False, tam=(0, 0, 0)):
             nhin_thay = duong
             ax.plot(*nhin_thay.T, color="#777777", lw=.35, zorder=zorder+.2)
 def tong_hop():
-    """Ba kiểu lai hoá. Thuỳ thon để không che nhau, mỗi thuỳ một màu, nhìn phối cảnh hơi từ trên xuống.
-    sp2 có mặt phẳng của ba hàm và trục của hàm p còn lại; sp3 vẽ hình tứ diện bằng nét đứt mảnh."""
-    fig = plt.figure(figsize=(116/25.4, 52/25.4), layout="none"); cs = ["#1F6C9E", "#B5121B", "#9A9A9A", "#5A5A5A"]; q3 = 3**.5; D = 1.16
-    s8 = 8**.5/3; v = np.radians([30, 150, 270])
-    H = ((np.array([[1, 0, 0], [-1, 0, 0]]), .5, "sp", "180°", (14, -74), .9, 0, (0, 1)),
-         (np.array([[np.cos(t), np.sin(t), 0] for t in v]), 1/3, "sp$^2$", "120°", (30, -74), .84, 0, (0, 1)),
-         (np.array([[0, 0, 1]]+[[s8*np.cos(t), s8*np.sin(t), -1/3] for t in v]), .25, "sp$^3$", "109,5°", (17, -76), .84, .17, (0, 1)))
-    for i, (U, w, nh, goc, nhin, L, dz, (g0, g1)) in enumerate(H):
+    """Ba kiểu lai hoá, mặt đẳng mức của từng hàm ở cùng một giá trị, mỗi hàm một màu, trong hệ trục x, y, z."""
+    fig = plt.figure(figsize=(118/25.4, 45/25.4), layout="none"); cs = ["#1F6C9E", "#B5121B", "#9A9A9A", "#4A4A4A"]; q3 = 3**.5; D = 1.75; muc = .335; s8 = 8**.5/3
+    v = np.radians([-62, 58, 178])
+    H = ((np.array([[1, 0, 0], [-1, 0, 0]]), .5, "sp", "180°", (20, -62)),
+         (np.array([[1, 0, 0], [-.5, q3/2, 0], [-.5, -q3/2, 0]]), 1/3, "sp$^2$", "120°", (34, -62)),
+         (np.array([[0, 0, 1]]+[[s8*np.cos(t), s8*np.sin(t), -1/3] for t in v]), .25, "sp$^3$", "109,5°", (20, -62)))
+    for i, (U, w, nh, goc, nhin) in enumerate(H):
         c = U*np.sqrt(1-w); assert np.allclose(w+c@c.T, np.eye(len(U))), nh
-        ax, sang = o_hinh(fig, [i/3-.07-.015*(i == 2), .04, 1/3+.14, 1.04], nhin, L, f=.6)
-        ax.set_zlim(-L+dz, L+dz)
-        nhin_ = np.array([np.cos(np.radians(nhin[0]))*np.cos(np.radians(nhin[1])), np.cos(np.radians(nhin[0]))*np.sin(np.radians(nhin[1])), np.sin(np.radians(nhin[0]))])
+        ax, sang = o_hinh(fig, [i/3-.04, -.05, 1/3+.08, 1.09], nhin, 1.62, f=1.6)
+        a, b = np.radians(nhin); nhin_ = np.array([np.cos(a)*np.cos(b), np.cos(a)*np.sin(b), np.sin(a)])
+        cac = []
+        for e, t in zip(np.eye(3), "xyz"):                                  # ba trục toạ độ, chung một tập với các thuỳ để che nhau đúng
+            cac += [(thanh(m*e, (m+.1)*e, .011), "#000000") for m in np.arange(0, 1.85, .1)]+[(non(1.9*e, e, .055, .2), "#000000")]
+            cac += [(thanh(-m*e, -(m+.09)*e, .009), XAM) for m in np.arange(.1, 1.5, .17)]
+            ax.text(*(2.33*e), f"${t}$", fontsize=8.5, ha="center", va="center", zorder=60)
         if len(U) == 3:
-            t = np.linspace(0, 2*np.pi, 120); dia = np.c_[1.08*np.cos(t), 1.08*np.sin(t), 0*t]
-            ax.add_collection3d(Poly3DCollection([dia], facecolors=(.62, .62, .62, .22), edgecolors=(.45, .45, .45, .9), linewidths=.5, zorder=1))
-            net = (0, (3, 2))
-            ax.plot([0, 0], [0, 0], [-.9, 0], color="#444444", lw=.7, ls=net, zorder=2)
-            ax.plot([0, 0], [0, 0], [0, .95], color="#444444", lw=.7, ls=net, zorder=40)
-            ax.text(.07, 0, .95, "p$_z$", fontsize=8.5, zorder=41)
+            t = np.linspace(0, 2*np.pi, 120); ax.add_collection3d(Poly3DCollection([np.c_[1.75*np.cos(t), 1.75*np.sin(t), 0*t]], facecolors=(.6, .6, .6, .18), edgecolors=(.45, .45, .45, .8), linewidths=.5, zorder=1))
         if len(U) == 4:
-            dinh = D*U
             for m in range(4):
-                for n in range(m): ax.plot(*np.c_[dinh[m], dinh[n]], color="#8A8A8A", lw=.55, ls=(0, (3, 2)), zorder=1)
-        for k in np.argsort(U@nhin_):
-            z = 10+5*(U[k]@nhin_)
-            ax.plot(*np.c_[(0, 0, 0), D*U[k]], color="k", lw=.6, zorder=z-.5)
-            thuy(ax, U[k], w, cs[k], sang, z, mu=8)
-        ax.plot([0], [0], [0], "o", color="k", ms=3.2, zorder=45)
-        if len(U) > 2:                                                      # cung chỉ góc, nằm ngoài các thuỳ
-            t = np.linspace(0, 1, 60)[:, None]; al = np.arccos(U[g0]@U[g1])
-            cu = 1.08*(np.sin((1-t)*al)*U[g0]+np.sin(t*al)*U[g1])/np.sin(al); ax.plot(*cu[2:-2].T, color=DO, lw=.9, zorder=3)
-        fig.text((i+.5)/3, .03, f"{nh}: {goc}", ha="center", fontsize=8.5)
+                for n in range(m): ax.plot(*np.c_[D*U[m], D*U[n]], color=XAM, lw=.55, ls=(0, (3, 2)), zorder=4)
+        for k, e in enumerate(U):
+            g = lambda x, y, z, e=e: np.maximum(np.sqrt(w)*S(x, y, z)+np.sqrt(1-w)*(e[0]*px(x, y, z)+e[1]*py(x, y, z)+e[2]*pz(x, y, z)), 0)
+            u = np.linspace(-2.2, 2.2, 90); W = g(*np.meshgrid(u, u, u, indexing="ij")); P, t, _, _ = marching_cubes(W, muc, spacing=(u[1]-u[0],)*3)
+            cac.append((P[t]-2.2, cs[k])); cac += [(thanh(m*e, (m+.1)*e, .016), cs[k]) for m in np.arange(0, D-.05, .1)]
+        cac.append((cau((0, 0, 0), .07), "#000000")); khoi_chung(ax, cac, sang, zorder=10)
+        fig.text((i+.5)/3, .02, f"{nh}: {goc}", ha="center", fontsize=8.5)
     luu(fig, "ch1/figHybrid/laihoa_tonghop.pdf", dpi=400)
 def to_bong(tri, mau, sang):
     """Màu từng tam giác: đi từ sắc đậm đến sắc rất nhạt của cùng một màu theo hướng chiếu sáng."""
@@ -123,6 +117,11 @@ def thanh(a, b, r):
     u = np.cross(q_, e); u /= np.linalg.norm(u); v = np.cross(e, u)
     t, ph = np.meshgrid(np.linspace(0, 1, 9), np.linspace(0, 2*np.pi, 13), indexing="ij")
     return luoi_tam_giac(a+t[..., None]*(b-a)+r*(np.cos(ph)[..., None]*u+np.sin(ph)[..., None]*v))
+def non(a, e, r, h):
+    """Mũi tên hình nón, đáy tại a, hướng e."""
+    a, e = np.asarray(a, float), np.asarray(e, float); q_ = np.array([0, 0, 1.]) if abs(e[2]) < .9 else np.array([1., 0, 0])
+    u = np.cross(q_, e); u /= np.linalg.norm(u); v = np.cross(e, u); ph = np.linspace(0, 2*np.pi, 17); d = a+r*(np.cos(ph)[:, None]*u+np.sin(ph)[:, None]*v)
+    return np.array([[d[k], d[k+1], a+h*e] for k in range(16)]+[[d[k], d[k+1], a] for k in range(16)])
 def o_hinh(fig, khung, nhin, L, f=.5):
     ax = fig.add_axes(khung, projection="3d", computed_zorder=False); ax.set_axis_off(); ax.patch.set_visible(False)
     ax.set(xlim=(-L, L), ylim=(-L, L), zlim=(-L, L)); ax.set_box_aspect((1, 1, 1)); ax.set_proj_type("persp", focal_length=f); ax.view_init(*nhin)
@@ -170,33 +169,9 @@ def kim_cuong_graphene():
     cac = [(cau(a, .2), xanh if i in vong else xam) for i, a in enumerate(P)]+[(thanh(P[i], P[j], .065), doi) for i, j in cap]
     khoi_chung(ax, cac, sang)
     for i in sorted(vong, key=lambda i: P[i]@np.array([np.cos(np.radians(-78)), np.sin(np.radians(-78)), 0])):
-        for dau in (-1, 1): thuy(ax, (0, 0, dau), 0, "#F4F4F4", sang, 20 if dau > 0 else 2, dai=.9, mu=6, luoi=True, tam=P[i])
+        for dau in (-1, 1): thuy(ax, (0, 0, dau), 0, "#B5121B", sang, 20 if dau > 0 else 2, dai=.9, mu=6, tam=P[i])
     fig.text(.23, .02, "(a) kim cương: sp$^3$", ha="center", fontsize=8.5); fig.text(.74, .02, "(b) graphene: sp$^2$ và p$_z$", ha="center", fontsize=8.5)
     luu(fig, "ch1/figHybrid/kim_cuong_graphene.pdf", dpi=400)
-def lien_ket_sp():
-    """Acetylene H–C≡C–H: khoảng cách C–C 1,20 Å, C–H 1,06 Å; các mặt đẳng mức tính từ hàm sp, p của carbon và 1s của hydrogen."""
-    xc = 1.203/.5292/2; xh = xc+1.063/.5292
-    def mat_muc(g, muc, hop, n=(150, 90, 90)):
-        u = [np.linspace(a, b, k) for (a, b), k in zip(hop, n)]; W = g(*np.meshgrid(*u, indexing="ij"))
-        v, t, _, _ = marching_cubes(W, muc, spacing=tuple(x[1]-x[0] for x in u)); return (v+[x[0] for x in u])[t]
-    sp = lambda x0, d: (lambda x, y, z: (S(x-x0, y, z)+d*px(x-x0, y, z))/q(2))
-    h1 = lambda x0: (lambda x, y, z: np.exp(-np.sqrt((x-x0)**2+y*y+z*z))/np.sqrt(np.pi))
-    cc = lambda *a: (sp(-xc, 1)(*a)+sp(xc, -1)(*a))
-    ch = lambda d: (lambda *a: sp(d*xc, d)(*a)+h1(d*xh)(*a))
-    nhan = [(cau((d*xc, 0, 0), .22), "#3A3A3A") for d in (-1, 1)]+[(cau((d*xh, 0, 0), .16), "#B0B0B0") for d in (-1, 1)]
-    fig = plt.figure(figsize=(116/25.4, 44/25.4), layout="none")
-    hop = ((-5.6, 5.6), (-2.6, 2.6), (-2.6, 2.6))
-    ax, sang = o_hinh(fig, [-.06, -.30, .62, 1.75], (18, -68), 3.4)
-    cac = [(mat_muc(cc, .24, ((-xc, xc), hop[1], hop[2])), "#1F6C9E"), (mat_muc(ch(-1), .2, ((-5.6, -xc), hop[1], hop[2])), "#9A9A9A"), (mat_muc(ch(1), .2, ((xc, 5.6), hop[1], hop[2])), "#9A9A9A")]
-    khoi_chung(ax, cac+nhan+[(thanh((-xh, 0, 0), (xh, 0, 0), .05), "#3A3A3A")], sang, trong_suot=(.34, .34, .34))
-    ax, sang = o_hinh(fig, [.44, -.30, .62, 1.75], (18, -68), 3.4)
-    pi = []
-    for truc_, mau in ((py, "#B5121B"), (pz, "#1F6C9E")):
-        g = lambda x, y, z, t=truc_: t(x+xc, y, z)+t(x-xc, y, z)
-        for d in (1, -1): pi.append((mat_muc(lambda x, y, z, g=g, d=d: d*g(x, y, z), .22, hop), mau))
-    khoi_chung(ax, pi+nhan+[(thanh((-xh, 0, 0), (xh, 0, 0), .05), "#3A3A3A")], sang)
-    fig.text(.25, .06, "(a) ba liên kết σ", ha="center", fontsize=8.5); fig.text(.75, .06, "(b) hai liên kết π", ha="center", fontsize=8.5)
-    luu(fig, "ch1/figHybrid/lien_ket_sp.pdf", dpi=400)
 def goc_lien_ket():
     """Hình mới: góc giữa hai hàm lai hoá theo tỉ phần s."""
     fig, ax = plt.subplots(figsize=(2.55, 1.75)); w = np.linspace(.001, .5, 400); ax.plot(100*w, np.degrees(np.arccos(-w/(1-w))), color=XANH)
@@ -210,4 +185,4 @@ if __name__ == "__main__":
     for ds in (["sp11", "sp12"], ["sp21", "sp22", "sp23"], ["sp31", "sp32", "sp33", "sp34"]):
         A = np.array([LH[t] for t in ds]); assert np.allclose(A@A.T, np.eye(len(ds)))
     for t in LH: mat_cat(t)
-    sp2_3d(); tong_hop(); goc_lien_ket(); kim_cuong_graphene(); lien_ket_sp()
+    sp2_3d(); tong_hop(); goc_lien_ket(); kim_cuong_graphene()

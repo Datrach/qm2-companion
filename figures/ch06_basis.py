@@ -54,17 +54,17 @@ def figBieuDien():
     phay(a[2], "y"); luu(f, "ch1/figBieuDien.pdf")
 
 def figDoHoThe():
-    f, a = plt.subplots(2, 2, figsize=(4.65, 3.55)); x = np.linspace(0, 1, 1500); n = np.arange(1, 400)
+    f, a = plt.subplots(2, 2, figsize=(4.3, 3.28), width_ratios=(1.55, 1)); x = np.linspace(0, 1, 1500); n = np.arange(1, 400)
     s = .05; g = np.exp(-(x-.5)**2/4/s**2)*en(1, x); g /= np.sqrt(np.trapezoid(g**2, x))
     c = np.array([np.trapezoid(en(i, x)*g, x) for i in n[:60]])
     b = a[0, 0]; b.plot(x, en(1, x)**2, color=XAM, ls="--", label="trước khi đo"); b.fill_between(x, g**2, color=XANHN); b.plot(x, g**2, color=XANH, label="ngay sau khi đo")
-    b.set_xlabel("$x/L$"); b.set_ylabel(r"$|\psi|^2$ (1/$L$)"); b.legend(loc="upper left", handlelength=1.4, fontsize=7.2, borderaxespad=0, labelspacing=.2); b.set_ylim(0, 17); b.set_yticks([0, 5, 10, 15]); b.set_title("(a) đo vị trí", loc="left")
+    b.set_xlabel("$x/L$"); b.set_ylabel(r"$|\psi|^2$ (1/$L$)"); b.text(.585, 6.2, "ngay sau\nkhi đo", color=XANH, fontsize=7.5, va="center"); b.text(.16, 1.75, "trước\nkhi đo", color=XAM, fontsize=7.5, va="bottom", ha="center"); b.set_ylim(0, 9); b.set_yticks([0, 2, 4, 6, 8]); b.set_title("(a) đo vị trí", loc="left")
     b = a[0, 1]; m = n[:15]; b.vlines(m, 0, c[:15]**2, color=XANH, lw=3); b.set_xlabel("$n$"); b.set_ylabel("xác suất có $E_n$"); b.set_xticks([1, 3, 5, 7, 9, 11]); b.set_xlim(0, 12); b.set_ylim(0, .55); b.set_title("(b) rồi đo năng lượng", loc="left")
     for i in (1, 3, 5): b.text(i+.3, c[i-1]**2+.012, so(c[i-1]**2, 2), fontsize=7.5)
     b = a[1, 0]
     for t, st, co in ((0, "-", XANH), (.02, "-.", LUC), (.05, "--", DO)):
         psi = sum(ci*en(i+1, x)*np.exp(-1j*(i+1)**2*np.pi*2*t/1.0) for i, ci in enumerate(c)); b.plot(x, abs(psi)**2, color=co, ls=st, label="$t$ = 0" if t == 0 else f"$t$ = {so(t, 2)} "+r"$T_1$")
-    b.set_xlabel("$x/L$"); b.set_ylabel(r"$|\psi|^2$ (1/$L$)"); b.legend(loc="upper right", handlelength=1.6, borderaxespad=0, fontsize=7.2, labelspacing=.2); b.set_ylim(0, 21); b.set_yticks([0, 5, 10, 15]); b.set_title("(c) sau phép đo", loc="left")
+    b.set_xlabel("$x/L$"); b.set_ylabel(r"$|\psi|^2$ (1/$L$)"); b.legend(loc="upper right", handlelength=1.6, borderaxespad=0, fontsize=7.2, labelspacing=.2); b.set_ylim(0, 9); b.set_yticks([0, 2, 4, 6, 8]); b.set_title("(c) sau phép đo", loc="left")
     b = a[1, 1]; ss = np.geomspace(.015, .3, 40); E = []
     for q in ss:
         g = np.exp(-(x-.5)**2/4/q**2)*en(1, x); g /= np.sqrt(np.trapezoid(g**2, x)); E.append(np.trapezoid(np.gradient(g, x)**2, x)/np.pi**2)
@@ -89,23 +89,23 @@ def _nh3(b, x0, y0, dau, ten, mau):
     b.plot([x0, x0], [y0-2.0, y0+2.0], color=XAM, lw=.6, ls=(0, (4, 3)), zorder=0)
     b.text(x0, y0-2.55, ten, ha="center", va="center", fontsize=9)
 def figNH3():
-    f = plt.figure(figsize=(4.5, 3.25)); g = f.add_gridspec(2, 2, height_ratios=(1, 1), width_ratios=(1.15, 1))
-    b = f.add_subplot(g[0, 0]); _khung(b); b.set_xlim(-2.1, 7.1); b.set_ylim(-3.0, 2.3)
+    f = plt.figure(figsize=(4.5, 2.95), layout="none")
+    b = f.add_axes([0, .47, .64, .46]); _khung(b); b.set_xlim(-2.1, 7.1); b.set_ylim(-3.0, 2.3)
     _nh3(b, 0, 0, -1, r"$|{\rm L}\rangle$", XANH); _nh3(b, 5.0, 0, 1, r"$|{\rm R}\rangle$", DO)
     b.annotate("", (3.75, .25), (1.25, .25), arrowprops=dict(arrowstyle="<->", lw=.9, shrinkA=0, shrinkB=0)); b.text(2.5, .45, "xuyên ngầm", ha="center", va="bottom", fontsize=7.5)
-    b.set_title("(a) hai trạng thái của phân tử", loc="left")
-    b = f.add_subplot(g[0, 1]); x = np.linspace(-1.55, 1.55, 400); V = 1.0*(x**2-1)**2; b.plot(x, V, color=XAM)
+    f.text(.01, .955, "(a) hai trạng thái của phân tử", fontsize=8.5)
+    b = f.add_axes([.72, .59, .26, .31]); x = np.linspace(-1.55, 1.55, 400); V = 1.0*(x**2-1)**2; b.plot(x, V, color=XAM)
     G = lambda c: np.exp(-(x-c)**2/2/.27**2)
     b.plot(x, .32+.38*G(-1), color=XANH); b.plot(x, .32+.38*G(1), color=DO, ls="--")
-    b.text(-1, .8, r"$|{\rm L}\rangle$", ha="center", color=XANH); b.text(1, .8, r"$|{\rm R}\rangle$", ha="center", color=DO); b.set_ylim(0, 1.6); b.set_xlim(-1.6, 1.6); truc(b, "$z$", "$V$"); b.set_title("(b) thế năng của N", loc="left", x=.06)
-    b = f.add_subplot(g[1, 0]); b.set_axis_off(); b.set_xlim(0, 10); b.set_ylim(0, 10)
+    b.text(-1, .8, r"$|{\rm L}\rangle$", ha="center", color=XANH); b.text(1, .8, r"$|{\rm R}\rangle$", ha="center", color=DO); b.set_ylim(0, 1.6); b.set_xlim(-1.6, 1.6); truc(b, "$z$", "$V$"); f.text(.655, .955, "(b) thế năng của N", fontsize=8.5)
+    b = f.add_axes([0, .02, .60, .37]); b.set_axis_off(); b.set_xlim(0, 10); b.set_ylim(0, 10)
     b.plot([.6, 3.0], [5, 5], color=XAM); b.plot([5, 8.0], [7.6, 7.6], color=DO); b.plot([5, 8.0], [2.4, 2.4], color=XANH)
     for y in (7.6, 2.4): b.plot([3.0, 5], [5, y], color=XAM, lw=.7, ls=":")
     b.text(1.8, 5.4, "$E_0$", ha="center"); b.text(5, 8.0, r"$|{\rm A}\rangle$", color=DO); b.text(5, .9, r"$|{\rm S}\rangle$", color=XANH)
-    b.annotate("", (7.3, 7.5), (7.3, 2.5), arrowprops=dict(arrowstyle="<->", lw=.8, shrinkA=0, shrinkB=0)); b.text(7.6, 5, r"$2\Delta$", va="center"); b.set_title("(c) mức năng lượng", loc="left")
-    b = f.add_subplot(g[1, 1]); t = np.linspace(0, 90, 500); T = 41.89
+    b.annotate("", (7.3, 7.5), (7.3, 2.5), arrowprops=dict(arrowstyle="<->", lw=.8, shrinkA=0, shrinkB=0)); b.text(7.6, 5, r"$2\Delta$", va="center"); f.text(.01, .425, "(c) mức năng lượng", fontsize=8.5)
+    b = f.add_axes([.72, .13, .26, .26]); t = np.linspace(0, 90, 500); T = 41.89
     b.plot(t, np.cos(np.pi*t/T)**2, color=XANH, label=r"$P_{\rm L}$"); b.plot(t, np.sin(np.pi*t/T)**2, color=DO, ls="--", label=r"$P_{\rm R}$")
-    b.set_xlabel("$t$ (ps)"); b.set_xticks([0, 21, 42, 63, 84]); b.set_ylim(0, 1.3); b.set_yticks([0, .5, 1]); phay(b, "y"); b.legend(ncol=2, loc="upper center", borderaxespad=0, columnspacing=1.1, handlelength=1.5); b.set_title("(d) xác suất theo thời gian", loc="left")
+    b.set_xlabel("$t$ (ps)"); b.set_xticks([0, 21, 42, 63, 84]); b.set_ylim(0, 1.3); b.set_yticks([0, .5, 1]); phay(b, "y"); b.legend(ncol=2, loc="upper center", borderaxespad=0, columnspacing=1.1, handlelength=1.5); f.text(.655, .425, "(d) xác suất", fontsize=8.5)
     luu(f, "ch1/figNH3.pdf")
 
 def figZeno():
@@ -226,7 +226,7 @@ def figSchCat():
     cat(f, "ch1/figSchCat.pdf")
 def figBaKinh():
     """Ba cách đặt kính phân cực. Độ dày của chùm tỉ lệ với số photon, nhãn là phần trăm số photon đã qua kính thứ nhất."""
-    f, X = plt.subplots(3, 1, figsize=(4.55, 2.95), gridspec_kw=dict(hspace=.02))
+    f, X = plt.subplots(3, 1, figsize=(3.64, 2.36), gridspec_kw=dict(hspace=.02))
     def chum(b, x0, x1, I, goc=None):
         if I > 0: b.add_patch(Rectangle((x0, -.34*I**.5 if False else -.36*I), x1-x0, .72*I, fc=XANHN, ec=XANH, lw=.5, zorder=1))
         else: b.plot([x0, x1], [0, 0], color=XAM, lw=.6, ls=":")
@@ -248,7 +248,64 @@ def figBaKinh():
             b.text((xs[k]+x1)/2 if k+1 < len(ds) else 9.85, .62 if k+1 < len(ds) else 0, "100 %" if k == 0 else {0: "0 %", .5: "50 %", .25: "25 %", .75: "75 %", .5625: "56 %", .421875: "42 %"}[I], ha="center" if k+1 < len(ds) else "left", va="center", fontsize=8, weight="bold" if k+1 == len(ds) else "normal")
     luu(f, "ch1/figBaKinh.pdf")
 
-H = [figWfProp, figDelta, figBieuDien, figDoHoThe, figNH3, figZeno, figMZ1, figMZb, figSchCat, figBaKinh]
+def _lo_xo(b, x0, x1, y, mau, chieu, lw=1.3):
+    """Ánh sáng phân cực tròn vẽ như một lò xo, hai chiều quay là hai hình đối xứng gương. Nửa phía sau vẽ nhạt hơn."""
+    t = np.linspace(0, 1, 900); n = round((x1-x0)/.42); f = 2*np.pi*n*t; A = .2
+    x = x0+(x1-x0)*t+chieu*.13*np.sin(f)*np.clip(8*t, 0, 1)*np.clip(8*(1-t), 0, 1); Y = y+A*np.cos(f); sau = np.sin(f) < 0
+    for k, (c, w, z) in enumerate(((.45, .8, 2), (1, lw, 3))):
+        v = np.where(sau if k == 0 else ~sau, Y, np.nan); m = np.array(matplotlib.colors.to_rgb(mau)); b.plot(x, v, color=1-(1-m)*c, lw=w, zorder=z, solid_capstyle="round")
+def _hop3d(b, x, y, mau, lech, c=.3, ls="-"):
+    """Một hình lập phương nhìn từ hai vị trí hơi khác nhau."""
+    d = np.array([lech*.16, .13]); a = np.array([[-c, -c], [c, -c], [c, c], [-c, c], [-c, -c]])/1.35+(x, y-.05)
+    b.plot(*a.T, color=mau, lw=1.1, ls=ls, zorder=6); q = a+d+(0, .05)
+    b.plot(*q[1:4].T, color=mau, lw=1.1, ls=ls, zorder=6) if lech > 0 else b.plot(*q[[2, 3, 4]].T, color=mau, lw=1.1, ls=ls, zorder=6)
+    for k in ((1, 2, 3) if lech > 0 else (2, 3, 0)): b.plot(*zip(a[k], q[k]), color=mau, lw=1.1, ls=ls, zorder=6)
+def figKinh3D():
+    """Kính xem phim ba chiều dùng phân cực tròn."""
+    f = plt.figure(figsize=(4.45, 1.95), layout="none"); b = f.add_axes([0, 0, 1, 1]); b.set_axis_off(); b.set_aspect("equal"); b.set_xlim(-.95, 9.35); b.set_ylim(-2.25, 2.25)
+    b.add_patch(Polygon([(-.55, -1.15), (.55, -1.5), (.55, 1.5), (-.55, 1.15)], fc="#F1F1F1", ec="k", lw=.9, zorder=1))
+    _hop3d(b, -.08, 0, XANH, 1, .36); _hop3d(b, .12, 0, DO, -1, .36, (0, (3, 1.2))); b.text(0, -1.95, "màn ảnh", ha="center", va="center", fontsize=8)
+    for y, mau, chieu, ten, mat in ((1.0, XANH, 1, r"|{\rm R}\rangle", "mắt phải"), (-1.0, DO, -1, r"|{\rm L}\rangle", "mắt trái")):
+        _lo_xo(b, .85, 4.05, y+.3, XANH, 1); _lo_xo(b, .85, 4.05, y-.3, DO, -1)
+        b.add_patch(matplotlib.patches.Ellipse((4.4, y), .46, 1.4, fc=XANHN if mau == XANH else DON, ec="k", lw=1, zorder=4)); b.text(4.4, y, f"${ten}$", ha="center", va="center", fontsize=8, zorder=5)
+        _lo_xo(b, 4.75, 6.25, y+.3*chieu, mau, chieu)
+        m = y+.3*chieu*.0; u = np.linspace(-1, 1, 60); b.plot(6.95+.42*u, m+.24*(1-u**2), color="k", lw=1, zorder=5); b.plot(6.95+.42*u, m-.24*(1-u**2), color="k", lw=1, zorder=5)
+        b.add_patch(Circle((6.95, m), .17, fc=mau, ec="k", lw=.6, zorder=5)); b.add_patch(Circle((6.95, m), .07, fc="k", zorder=6)); b.text(6.95, m-.47, mat, ha="center", va="center", fontsize=8)
+        b.add_patch(Rectangle((7.85, y-.55), 1.2, 1.1, fc="#F1F1F1", ec=XAM, lw=.7, zorder=1)); _hop3d(b, 8.45-.03*chieu, y, mau, chieu, .36, "-" if mau == XANH else (0, (3, 1.2)))
+    b.plot([4.4, 4.4], [.3, -.3], color="k", lw=1.6, zorder=3)
+    b.text(.95, 1.78, r"$|{\rm R}\rangle$", color=XANH, fontsize=8.5, ha="left", va="center"); b.text(.95, -1.82, r"$|{\rm L}\rangle$", color=DO, fontsize=8.5, ha="left", va="center")
+    b.text(4.4, -1.95, "kính", ha="center", va="center", fontsize=8); b.text(8.45, -1.95, "ảnh nhìn thấy", ha="center", va="center", fontsize=8)
+    cat(f, "ch1/figKinh3D.pdf")
+def figAllyl():
+    """(a) Phân tử allyl với ba hàm 2p_z, (b) ba mức năng lượng của điện tử pi."""
+    import ch05_hybridization as h
+    f = plt.figure(figsize=(4.6, 1.85), layout="none"); nhin = (20, -74)
+    ax, sang = h.o_hinh(f, [-.05, -.13, .60, 1.25], nhin, 1.72, f=.8)
+    g = np.radians(62); C = np.array([[-1.39*np.sin(g), -1.39*np.cos(g), 0], [0, 0, 0], [1.39*np.sin(g), -1.39*np.cos(g), 0]])+(0, .35, 0)
+    def huong(a, d): a = np.radians(a); return np.array([np.cos(a), np.sin(a), 0])*d
+    g1 = np.degrees(np.arctan2(*(C[1]-C[0])[[1, 0]])); g3 = np.degrees(np.arctan2(*(C[1]-C[2])[[1, 0]]))
+    Hs = [(1, C[1]+huong(90, 1.08))]+[(0, C[0]+huong(g1+s, 1.08)) for s in (120, -120)]+[(2, C[2]+huong(g3+s, 1.08)) for s in (120, -120)]
+    cac = [(h.thanh(C[i], C[i+1], .085), "#8A8A8A") for i in (0, 1)]+[(h.thanh(C[i], q, .065), "#8A8A8A") for i, q in Hs]+[(h.cau(c, .23), "#4A4A4A") for c in C]+[(h.cau(q, .15), "#D8D8D8") for _, q in Hs]
+    h.khoi_chung(ax, cac, sang, zorder=10)
+    for c in C[np.argsort(-C[:, 1])]:
+        h.thuy(ax, (0, 0, -1), 0, "#B5121B", sang, 6, dai=1.0, mu=3, tam=c); h.thuy(ax, (0, 0, 1), 0, "#B5121B", sang, 14, dai=1.0, mu=3, tam=c)
+    for i, c in enumerate(C): ax.text(c[0]+(.0), c[1], 1.28, str(i+1), fontsize=8, ha="center", va="center", zorder=30)
+    f.text(.01, .93, "(a)", fontsize=8.5)
+    b = f.add_axes([.56, .04, .43, .9]); b.set_axis_off(); b.set_xlim(-1.1, 10); b.set_ylim(-2.15, 2.5); f.text(.535, .93, "(b)", fontsize=8.5)
+    r = 2**.5
+    for E, ten, v, e in ((-r, r"$-\sqrt{2}\,t$", (.5, r/2, .5), 2), (0, "$0$", (r/2, 0, -r/2), 1), (r, r"$\sqrt{2}\,t$", (.5, -r/2, .5), 0)):
+        b.plot([2.3, 5.0], [E, E], color="k", lw=1.3); b.text(2.0, E, ten, ha="right", va="center", fontsize=8.5)
+        for k in range(e):
+            x = 3.65+(.45*(2*k-1) if e == 2 else 0); d = 1 if k == 0 else -1; b.annotate("", (x, E+.42*d), (x, E-.42*d), arrowprops=dict(arrowstyle="-|>", color=DO, lw=1.1, mutation_scale=8, shrinkA=0, shrinkB=0), zorder=4)
+        b.plot([6.3, 9.3], [E, E], color=XAM, lw=.7, zorder=1)
+        for x, c in zip((6.3, 7.8, 9.3), v):
+            if c: b.plot(x, E, "o", ms=17*abs(c), mfc=XANH if c > 0 else DO, mec="k", mew=.5, zorder=3); b.text(x, E, "+" if c > 0 else "−", color="w", ha="center", va="center", fontsize=8, zorder=4)
+            else: b.plot(x, E, "o", ms=3, mfc="w", mec="k", mew=.7, zorder=3)
+    for x, t in zip((6.3, 7.8, 9.3), "123"): b.text(x, -2.1, t, ha="center", va="center", fontsize=8)
+    b.annotate("", (-.55, 1.95), (-.55, -1.9), arrowprops=dict(arrowstyle="-|>", color="k", lw=.8, mutation_scale=8, shrinkA=0, shrinkB=0)); b.text(-.3, 1.95, "$E$", fontsize=8.5, va="center")
+    luu(f, "ch1/figAllyl.pdf", dpi=400)
+
+H = [figWfProp, figDelta, figBieuDien, figDoHoThe, figNH3, figZeno, figMZ1, figMZb, figSchCat, figBaKinh, figKinh3D, figAllyl]
 if __name__ == "__main__":
     for h in H:
         if len(sys.argv) == 1 or h.__name__ in sys.argv[1:]: h()

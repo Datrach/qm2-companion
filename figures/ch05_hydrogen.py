@@ -68,10 +68,12 @@ def cuc():
     ax[0, 1].text(.62, .98, "$z$", va="center", ha="center", fontsize=7.5); ax[0, 1].annotate("", (.36, 1.1), (.36, .75), arrowprops=mui); luu(fig, "ch1/figSphSin.pdf")
 
 def to(tri, mau, N=None):
+    """Tô bóng từ sắc đậm đến sắc nhạt của cùng một màu, khoảng cách hai đầu đủ lớn để khối nổi rõ sau khi đổi sang mực in."""
     n = np.cross(tri[:, 1]-tri[:, 0], tri[:, 2]-tri[:, 0]) if N is None else N; n = n/(np.linalg.norm(n, axis=1)[:, None]+1e-12)
-    l = np.array([-.4, -.7, .75]); l /= np.linalg.norm(l); sh = np.clip(np.abs(n@l), 0, 1)*.55+.45
-    return np.clip(sh[:, None]*mau+(sh[:, None]**12)*.22, 0, 1)
-X3, D3 = np.array(matplotlib.colors.to_rgb("#1F6C9E")), np.array(matplotlib.colors.to_rgb("#D9786B"))
+    l = np.array([-.4, -.7, .75]); l /= np.linalg.norm(l); t = np.clip(np.abs(n@l), 0, 1)[:, None]**1.6
+    dam, nhat = .42*mau, .26*mau+.74
+    return np.clip(dam+(nhat-dam)*t, 0, 1)
+X3, D3 = np.array(matplotlib.colors.to_rgb("#1B6699")), np.array(matplotlib.colors.to_rgb("#C9432F"))
 def khung(fig, o, L, el=20, az=-58):
     ax = fig.add_axes(o, projection="3d"); ax.patch.set_visible(False); ax.set_axis_off(); ax.set_box_aspect((1, 1, 1)); ax.set(xlim=(-L, L), ylim=(-L, L), zlim=(-L, L)); ax.view_init(el, az); return ax
 def mat_goc(ax, t):
@@ -235,54 +237,6 @@ def cat_lai_hoa():
         H.mat_cat(t, a); a.set_title({"s": "2s"}.get(t) or c[t], pad=2)
     luu(fig, "ch1/figHybrid/cat_lai_hoa.pdf")
 
-def nam_buoc():
-    """Sơ đồ năm bước nối kí hiệu (bên trái) với vạch đỏ đo được trong phòng thí nghiệm (bên phải). Đơn vị vẽ: mm."""
-    from matplotlib.patches import FancyBboxPatch, Circle, Rectangle, Polygon
-    W, Hh = 118, 76; fig = plt.figure(figsize=(W/25.4, Hh/25.4), layout="none")
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set(xlim=(0, W), ylim=(0, Hh)); ax.set_axis_off()
-    mui = lambda a, b, **k: ax.annotate("", b, a, arrowprops=dict(arrowstyle=k.pop("kieu", "-|>"), shrinkA=0, shrinkB=0, mutation_scale=7, **k))
-    ax.text(15, 73, "Trên giấy: kí hiệu", ha="center", fontsize=8.5, weight="bold")
-    ax.text(100.5, 73, "Trong phòng thí nghiệm", ha="center", fontsize=8.5, weight="bold")
-    # bên trái: ba mức năng lượng đầu tiên, không theo tỉ lệ
-    for y, n in ((16, 1), (42, 2), (59, 3)):
-        ax.plot([4, 23], [y, y], color="k", lw=1); ax.text(24, y, f"$E_{n}$", va="center", fontsize=8.5)
-    ax.text(4, 60.2, r"$\psi_{3\mathrm{p}}$", fontsize=8.5); ax.text(4, 43.2, r"$\psi_{2\mathrm{s}}$", fontsize=8.5)
-    mui((17, 59), (17, 42), color=DO, lw=1.8); ax.text(18, 50.5, "đỏ", color=DO, va="center", fontsize=7.5)
-    mui((10, 59), (10, 16), color=XAM, lw=.9, ls=(0, (3, 2))); ax.text(11, 29, "103 nm", color=XAM, va="center", fontsize=7.5)
-    ax.text(15, 6, r"$\lambda=\dfrac{hc}{E_3-E_2}$", ha="center", va="center", fontsize=10)
-    # bên phải: ống phóng điện, khe, cách tử, màn
-    ax.add_patch(FancyBboxPatch((91, 62), 23, 5, boxstyle="round,pad=0,rounding_size=2.5", fc="#F0C9C0", ec="k", lw=.8))
-    for x in (91, 112.2): ax.add_patch(Rectangle((x, 63.2), 1.8, 2.6, fc="#6B6B6B", ec="none"))
-    ax.text(102.5, 68.3, "đèn hydrogen", ha="center", fontsize=7.5)
-    mui((102.5, 62), (102.5, 53), color=DO, lw=1.2)
-    for a, b in ((93, 101.7), (103.3, 112)): ax.plot([a, b], [53, 53], color="k", lw=2)
-    ax.text(112, 54.2, "khe", ha="right", fontsize=7.5)
-    ax.plot([102.5, 102.5], [53, 42], color=DO, lw=1.2)
-    ax.add_patch(Rectangle((94, 40), 17, 2, fc="#DDDDDD", ec="k", lw=.6, hatch="||||||"))
-    ax.text(112, 43.5, "cách tử", ha="right", fontsize=7.5)
-    x_ = lambda lam: 90+26*(lam-395)/(680-395)
-    for lam in (410, 434, 486, 656):
-        m = DO if lam == 656 else XANH
-        ax.plot([102.5, x_(lam)], [40, 24], color=m, lw=1.2 if lam == 656 else .6)
-    ax.add_patch(Rectangle((89, 14), 28, 10, fc="white", ec="k", lw=.8))
-    for lam in (410, 434, 486, 656):
-        ax.plot([x_(lam)]*2, [14.6, 23.4], color=DO if lam == 656 else XANH, lw=2.2 if lam == 656 else 1)
-    for lam in (486, 656): ax.text(x_(lam), 11, f"{lam}", ha="center", fontsize=7.5, color=DO if lam == 656 else XANH)
-    ax.text(89, 11, "nm", ha="left", fontsize=7.5)
-    ax.text(102.5, 5, "máy quang phổ", ha="center", fontsize=7.5)
-    # ở giữa: năm bước
-    buoc = (("Kí hiệu nào là vật nào", "từ trường tách vạch: $\\psi$ nói về điện tử"),
-            ("Gán số đo cho kí hiệu", "hiệu chuẩn máy, kèm sai số"),
-            ("Xác suất là tần suất", "đếm trên rất nhiều nguyên tử"),
-            ("Bỏ phần tuỳ cách viết", "so $E_3-E_2$, không so riêng $E_2$"),
-            ("So sánh rồi sửa mô hình", "656,11 → 656,47 nm; đo: 656,46 nm"))
-    for i, (a, b) in enumerate(buoc):
-        y = 63-13.6*i
-        mui((34, y), (85, y), color=XANH, lw=1, kieu="<|-|>")
-        ax.add_patch(Circle((59.5, y), 2.5, fc=XANH, ec="none", zorder=3)); ax.text(59.5, y-.1, f"{i+1}", color="white", ha="center", va="center", fontsize=8, weight="bold", zorder=4)
-        ax.text(59.5, y+3.5, a, ha="center", fontsize=8, weight="bold"); ax.text(59.5, y-5.8, b, ha="center", fontsize=7.5)
-    luu(fig, "ch1/figNamBuoc.pdf")
-
 def yukawa():
     """Mức 2s và 2p khi thế năng bị che chắn V=-(2/r)exp(-r/lam) (Ry), so với Coulomb."""
     from scipy.sparse import diags; from scipy.sparse.linalg import eigsh
@@ -294,5 +248,5 @@ def yukawa():
     E = np.array(E); print(np.c_[La, E].round(4))
 
 if __name__ == "__main__":
-    ds = sys.argv[1:] or ["he_cau", "phuong_vi", "cuc", "dieu_hoa", "the_hieu_dung", "ban_kinh", "ben_vung", "mat_cat_123", "mat_cat_4", "dam_may", "r_kappa", "ban_do", "dang_muc", "giong_hydro", "carbon", "cat_lai_hoa", "nam_buoc"]
+    ds = sys.argv[1:] or ["he_cau", "phuong_vi", "cuc", "dieu_hoa", "the_hieu_dung", "ban_kinh", "ben_vung", "mat_cat_123", "mat_cat_4", "dam_may", "r_kappa", "ban_do", "dang_muc", "giong_hydro", "carbon", "cat_lai_hoa", "quay_theta"]
     for t in ds: globals()[t]()
