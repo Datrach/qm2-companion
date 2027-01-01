@@ -6,6 +6,26 @@ def mt(ax, p, q, c="k", lw=1.2, ms=8, **k):
     ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=ms, color=c, lw=lw, shrinkA=0, shrinkB=0, **k))
 def trong(ax, x, y):
     ax.set_xlim(*x); ax.set_ylim(*y); ax.set_aspect("equal"); ax.axis("off")
+def figTensor():
+    """Bốn tổ hợp của hai spin: (a) cơ sở và hệ số của trạng thái tích, (b) một trạng thái tích, (c) trạng thái bội đơn. Diện tích ô màu tỉ lệ với xác suất."""
+    f, A = plt.subplots(1, 3, figsize=(RONG, .37*RONG)); M = "↑↓"
+    def spin(ax, x, y, len_, c): s = .2*len_; mt(ax, (x, y-s), (x, y+s), c, 1.3, 7)
+    def khung(ax, t):
+        trong(ax, (-.62, 2.05), (-.12, 2.72)); ax.text(-.6, 2.62, t, ha="left", va="center", fontsize=9)
+        for i in (0, 1, 2): ax.plot([0, 2], [i, i], c=XAM, lw=.6, zorder=1); ax.plot([i, i], [0, 2], c=XAM, lw=.6, zorder=1)
+        for i in (0, 1): spin(ax, -.2, 1.5-i, 1-2*i, XANH); spin(ax, .5+i, 2.25, 1-2*i, DO)
+        ax.text(-.5, 1, "hạt 1", rotation=90, ha="center", va="center", color=XANH, fontsize=7.5); ax.text(1, 2.62, "hạt 2", ha="center", va="center", color=DO, fontsize=7.5)
+    khung(A[0], "(a)"); H = (("a_1a_2", "a_1b_2"), ("b_1a_2", "b_1b_2"))
+    for i in (0, 1):
+        for j in (0, 1): x, y = .5+j, 1.64-i; spin(A[0], x-.14, y, 1-2*i, XANH); spin(A[0], x+.14, y, 1-2*j, DO); A[0].text(x, 1.22-i, f"${H[i][j]}$", ha="center", va="center", fontsize=8.5)
+    for ax, t, P in ((A[1], "(b)", ((.42, .28), (.18, .12))), (A[2], "(c)", ((0, .5), (.5, 0)))):
+        khung(ax, t)
+        for i in (0, 1):
+            for j in (0, 1):
+                p = P[i][j]; h = .94*np.sqrt(p/.5)
+                if p: ax.add_patch(Rectangle((.5+j-h/2, 1.5-i-h/2), h, h, fc=XANHN, ec=XANH, lw=.8, zorder=2))
+                ax.text(.5+j, 1.5-i, so(p, 2) if 0 < p < .5 else so(p, 1) if p else "0", ha="center", va="center", fontsize=7.5, zorder=3)
+    luu(f, "ch1/figTensor.pdf")
 def figEPR():
     f, b = plt.subplots(figsize=(.92*RONG, .27*RONG)); trong(b, (-6.6, 9.2), (-1.95, 2.35))
     b.add_patch(Circle((0, 0), .55, fc="#F3E6C8", ec="k", lw=1)); b.text(0, 0, "S", ha="center", va="center")
@@ -81,7 +101,7 @@ def figMatKetHop():
             for c in (0, 1):
                 v = .5 if r == c else .5*g; b.add_patch(Rectangle((c, 1-r), 1, 1, fc=MOTDAU(v*1.25), ec="k", lw=.8)); b.text(c+.5, 1.5-r, so(v, 2) if v else "0", ha="center", va="center", fontsize=8.5, color="w" if v > .4 else "k")
     A[0, 0].set_ylabel("$P(x)$"); A[1, 0].text(-.35, 1, r"$\rho_\mathrm{S}$", ha="right", va="center", fontsize=9); luu(f, "ch1/figMatKetHop.pdf")
-H = [figEPR, fig6Aspect, figBell, figMZi, figTuongQuan, figXoa, figMatKetHop]
+H = [figTensor, figEPR, fig6Aspect, figBell, figMZi, figTuongQuan, figXoa, figMatKetHop]
 if __name__ == "__main__":
     for h in H:
         if len(sys.argv) == 1 or h.__name__ in sys.argv[1:]: h()

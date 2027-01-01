@@ -8,6 +8,8 @@ from scipy.stats import norm
 from ch12_figures import mt, trong
 HB, G, U = 1.054571817e-34, 6.6743e-11, 1.66054e-27
 
+HAT_DUONG = 11                                 # hạt giống số ngẫu nhiên của figDuong
+
 def figQuyDaoBohm():
     # đơn vị: độ rộng ban đầu của mỗi bó sóng s = 1, hbar/m = 1, hai khe ở +-c
     c, T = 6.0, 14.0; p = lambda x, t: np.exp(-(x-c)**2/(4*(1+.5j*t)))+np.exp(-(x+c)**2/(4*(1+.5j*t)))
@@ -21,14 +23,27 @@ def figQuyDaoBohm():
     y = np.linspace(-18, 18, 800); g = abs(p(y, T))**2; b.plot(g, y, color="k", lw=1); b.fill_betweenx(y, 0, g, color=XANHN, lw=0); b.set_xlim(0, g.max()*1.05); b.set_xticks([]); b.set_xlabel(r"$|\psi|^2$"); b.tick_params(left=False); b.spines["bottom"].set_visible(False); luu(f, "ch1/figQuyDaoBohm.pdf")
 
 def figDuong():
-    f, (a, b, d) = plt.subplots(1, 3, figsize=(1.0*RONG, .4*RONG), gridspec_kw=dict(width_ratios=[1.05, 1, 1.1])); Y = np.linspace(-2.4, 2.4, 17)
-    trong(a, (-.45, 4.45), (-2.75, 3.0)); a.set_aspect("auto")
-    for y in Y: s = abs(y) < .5; a.plot([0, 2, 4], [0, y, 0], color=DO if s else XANH, lw=1.3 if s else .5, zorder=3 if s else 2)
-    a.plot([0, 4], [0, 0], "ok", ms=4, zorder=5); a.text(-.12, .22, r"$A$", ha="right", va="bottom"); a.text(4.12, .22, r"$B$", ha="left", va="bottom")
-    y = np.linspace(-2.4, 2.4, 400); k = 4*np.pi*y**2; b.plot(y, k/np.pi, color=XANH, lw=1); m = abs(y) <= .5; b.plot(y[m], k[m]/np.pi, color=DO, lw=2.4); b.set_xlabel(r"$y/\sqrt{\lambda L}$"); b.set_ylabel("pha (đơn vị π)"); b.set_xticks([-2, -1, 0, 1, 2]); b.set_ylim(-.5, 24); b.set_yticks([0, 8, 16, 24])
-    # tích phân exp(4 pi i y^2) dy: u = y*sqrt(8)
-    u = np.linspace(-2.4, 2.4, 3000)*8**.5; S, C = fresnel(u); d.plot(C, S, color=XANH, lw=.7); m = abs(u) <= .5*8**.5; d.plot(C[m], S[m], color=DO, lw=2.2); mt(d, (C[0], S[0]), (C[-1], S[-1]), "k", 1, 7, zorder=6); d.set_aspect("equal"); d.axis("off"); d.set_xlim(-.95, .95); d.set_ylim(-.95, 1.0)
-    for x, t in ((a, "(a)"), (b, "(b)"), (d, "(c)")): x.text(0, 1.03, t, transform=x.transAxes, ha="left", va="bottom", fontsize=9)
+    """Các đường tuỳ ý từ A đến B. Độ lệch khỏi chuyển động thẳng đều là sum a_n sin(n pi t/T) theo cả hai phương, pha là (pi^3/2) sum n^2 a_n^2, đơn vị độ dài sqrt(lambda L)."""
+    f, (a, b, d) = plt.subplots(1, 3, figsize=(1.0*RONG, .42*RONG), gridspec_kw=dict(width_ratios=[1.6, .95, 1])); r = np.random.default_rng(HAT_DUONG)
+    t = np.linspace(0, 1, 600); N = np.arange(1, 8); s = np.sin(np.pi*np.outer(t, N)); pha = lambda A: np.pi**3/2*np.sum(N**2*(A**2).sum(0))
+    trong(a, (-.9, 4.9), (-2.75, 2.75)); a.set_aspect("auto")
+    def ve(A, c, lw, z): a.plot(4*t+s@A[0], s@A[1], color=c, lw=lw, zorder=z)
+    k = 0
+    while k < 9:
+        A = r.normal(size=(2, 7))/N**1.5*np.array([[1], [1.9]]); x, y = 4*t+s@A[0], s@A[1]
+        if 1.0 < abs(y).max() < 2.65 and x.min() > -.8 and x.max() < 4.8: ve(A, XANH, .55, 2); k += 1
+    for h in (.9, .8, .95, .7):                                   # các đường gần đường thẳng, lệch pha nhỏ hơn pi
+        A = r.normal(size=(2, 7))/N**1.3; A *= np.sqrt(h*np.pi/pha(A)); ve(A, DO, .8, 3)
+    a.plot([0, 4], [0, 0], color=DO, lw=1.6, zorder=4); a.plot([0, 4], [0, 0], "ok", ms=4, zorder=5); a.text(-.14, .1, r"$A$", ha="right", va="bottom"); a.text(4.14, .1, r"$B$", ha="left", va="bottom")
+    # (b) bốn dạng đường, mỗi dạng phóng to dần từ đường thẳng, trục ngang là độ lệch lớn nhất
+    y = np.linspace(-2.4, 2.4, 801)
+    for B in ([1], [0, 1], [1, .3, -.25], [.6, -.5, .3, .25]):
+        q = np.zeros(7); q[:len(B)] = B; q /= abs(s@q).max(); g = np.pi**2/2*np.sum(N**2*q**2)*y**2; m = g <= 1
+        b.plot(y, np.where(g < 25, g, np.nan), color=XANH, lw=.9); b.plot(y[m], g[m], color=DO, lw=2.2, zorder=4)
+    b.set_xlabel(r"độ lệch$/\sqrt{\lambda L}$"); b.set_ylabel("pha (đơn vị π)"); b.set_xticks([-2, -1, 0, 1, 2]); b.set_ylim(-.8, 24); b.set_yticks([0, 8, 16, 24])
+    # (c) tổng các vector exp(i pi u^2/2) du của một dạng đường, |u| < sqrt(2) ứng với pha nhỏ hơn pi
+    u = np.linspace(-2.4, 2.4, 3000)*8**.5; S, C = fresnel(u); d.plot(C, S, color=XANH, lw=.7); m = abs(u) <= 2**.5; d.plot(C[m], S[m], color=DO, lw=2.2); mt(d, (C[0], S[0]), (C[-1], S[-1]), "k", 1, 7, zorder=6); d.set_aspect("equal"); d.axis("off"); d.set_xlim(-.85, .85); d.set_ylim(-.9, .9)
+    for x, h in ((a, "(a)"), (b, "(b)"), (d, "(c)")): x.text(0, 1.03, h, transform=x.transAxes, ha="left", va="bottom", fontsize=9)
     luu(f, "ch1/figDuong.pdf")
 
 def figSuySup():

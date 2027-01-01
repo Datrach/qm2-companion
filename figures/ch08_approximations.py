@@ -20,10 +20,12 @@ def figHeCoordinates():
     ax.text(-.52, .5, r"$\mathbf{r}_1$", ha="right", color=XANH); ax.text(1.0, .14, r"$\mathbf{r}_2$", color=XANH); ax.text(.52, 1.1, r"$\mathbf{r}_{12}$", color=DO)
     trong(ax, (-2.4, 3.35), (-.78, 1.5)); luu(fig, "ch1/figHeCoordinates.pdf")
 def figPioneer():
-    """Tấm khắc trên tàu Pioneer 10 và 11, vẽ lại theo toạ độ của bản khắc (1280 x 1014), người vẽ bằng bóng đơn giản. Vạch dọc là số 1, vạch ngang là số 0."""
+    """Tấm khắc trên tàu Pioneer 10 và 11, vẽ lại đúng toạ độ và tỉ lệ của bản khắc (1280 x 1014), tên và số thập phân ghi thêm ở dưới. Vạch dọc là số 1, vạch ngang là số 0."""
     import json; D = json.load(open(Path(__file__).with_name("pioneer.json")))
     from matplotlib.collections import LineCollection
-    fig, ax = plt.subplots(figsize=(RONG, RONG*1088/1292)); ax.set_xlim(-6, 1286); ax.set_ylim(1088, 0); ax.axis("off"); ax.set_aspect("equal")
+    from matplotlib.path import Path as Duong; from matplotlib.patches import PathPatch
+    khoi = lambda Q: Duong.make_compound_path(*[Duong(np.array(q), closed=True) for q in Q])
+    fig, ax = plt.subplots(figsize=(RONG, RONG*1080/1292)); ax.set_xlim(-6, 1286); ax.set_ylim(1080, 0); ax.axis("off"); ax.set_aspect("equal")
     n = lambda P, m=XAM, l=.7, z=2: ax.plot(*np.array(P, float).T, c=m, lw=l, solid_capstyle="round", zorder=z)
     c = lambda x, y, s, **k: ax.text(x, y, s, **{"fontsize": 7, "ha": "center", "va": "center", "linespacing": .95, **k})
     # (d) tàu vũ trụ
@@ -38,34 +40,35 @@ def figPioneer():
     for a, b, g in ((351, 424, 82), (317, 474, 35), (563, 240, -52), (579, 573, 17), (397, 498, -14), (270, 511, -3), (215, 520, -6), (352, 635, 93), (609, 907, 58)):
         q = np.radians(g+90); n([(a-5*np.cos(q), b-5*np.sin(q)), (a+5*np.cos(q), b+5*np.sin(q))], XANH, .8, 3)
     n([O, (1212, 505)], XANH, .8, 2); n([(1212, 497), (1212, 513)], XANH, .8, 3); ax.add_patch(Circle(O, 6, fc=XANH, lw=0, zorder=4))
-    c(1216, 545, "tâm\nNgân hà", color=XANH)
+    c(1216, 592, "tâm\nNgân hà", color=XANH)
     # (a) hai trạng thái của hydrogen
     for x, e0, s0 in ((266, 74, -1), (428, 51, 1)):      # điện tử ở trên, hạt nhân ở dưới, vạch là hướng của spin
         ax.add_patch(Circle((x, 108), 43, fc="none", ec=DO, lw=1.1, zorder=3))
         for e, h in ((96, 1), (e0, s0)): ax.add_patch(Circle((x, e), 4.2, fc=DO, lw=0, zorder=4)); n([(x, e), (x, e+22*h)], DO, 1, 4)
     n([(314, 108), (380, 108)], DO, 1); n([(347, 113), (347, 121)], DO, 1); c(347, 176, "1 đơn vị = 21,1 cm", color=DO)
     # (c) con người
-    for t in ("nam", "nu"): ax.fill(*np.array(D[t]).T, fc="#F9E8E4", ec=DO, lw=.8, zorder=5)
+    for t in ("nam", "nu"): ax.add_patch(PathPatch(khoi(D[t]), fc="#F9E8E4", lw=0, zorder=5)); ax.add_patch(PathPatch(khoi(D[t+"_net"]), fc=DO, lw=0, zorder=6))
     for b in (267, 765): n([(1228, b), (1262, b)], "k", .9)
-    K = 640
+    K = 538
     for i in range(3): n([(1245, K-44+i*13), (1245, K-36+i*13)], "k", .9)
-    n([(1239, K), (1251, K)], "k", .9); ax.annotate("", (1245, 270), (1245, 480), arrowprops=dict(arrowstyle="-|>", lw=.5, color=XAM, mutation_scale=5)); ax.annotate("", (1245, 762), (1245, K+38), arrowprops=dict(arrowstyle="-|>", lw=.5, color=XAM, mutation_scale=5)); c(1245, K+22, "8")
+    n([(1239, K), (1251, K)], "k", .9); c(1272, K-22, "8")
     # (e) hệ Mặt Trời
-    H = ((93, 45, "Mặt\nTrời", "", 0), (227, 5.5, "Thuỷ", "1010", 10), (320, 6, "Kim", "10011", 19), (413, 6, "Trái\nĐất", "11010", 26), (505, 6, "Hoả", "100111", 39), (591, 16, "Mộc", "10000110", 134), (685, 16, "Thổ", "11110111", 247), (779, 10, "Thiên\nVương", "111101111", 495), (873, 10, "Hải\nVương", "1100001100", 780), (966, 6, "Diêm\nVương", "1111111100", 1020))
-    Y = 985
-    for x, r, t, m, so_ in H:
-        ax.add_patch(Circle((x, Y), r, fc="#F9E8E4" if r == 45 else "#FFFFFF" if so_ != 26 else XANH, ec=DO if r == 45 else XANH, lw=1, zorder=4)); c(x, Y+73, t)
-        L = [7 if q == "0" else 2.6 for q in m]; w = sum(L)+2.4*(len(L)-1); p = x-w/2
-        for q, l in zip(m, L):
-            n([(p, Y-33), (p+l, Y-33)] if q == "0" else [(p+1.3, Y-37.5), (p+1.3, Y-28.5)], "k", .75, 4); p += l+2.4
-        if m: c(x, Y-55, str(so_), color=XAM)
-    n([(657, Y), (713, Y)], XANH, 1.1, 5)
+    H = ((93, 924, 45, "Mặt\nTrời", "", 0, 0, 0, 0), (227, 940, 4.5, "Thuỷ", "1010", 10, 217, 238, 920), (320, 941, 4.5, "Kim", "10011", 19, 307, 334, 962.5), (413, 941, 4.5, "Trái\nĐất", "11010", 26, 400, 425, 920), (505, 942, 4.5, "Hoả", "100111", 39, 490, 522, 962.5), (591, 943, 15, "Mộc", "10000110", 134, 566, 614, 921), (685, 943, 15, "Thổ", "11110111", 247, 667, 704, 965), (779, 943, 8.5, "Thiên\nVương", "111101111", 495, 759, 799, 921), (873, 943, 8.5, "Hải\nVương", "1100001100", 780, 841, 905, 965), (966, 944, 4, "Diêm\nVương", "1111111100", 1020, 943, 990, 922))
+    for x, Y, r, t, m, so_, x0, x1, ym in H:
+        ax.add_patch(Circle((x, Y), r, fc="#F9E8E4" if r == 45 else "#FFFFFF" if so_ != 26 else XANH, ec=DO if r == 45 else XANH, lw=1 if r > 5 else .8, zorder=4)); c(x, 1012, t)
+        if not m: continue
+        L = [7 if q == "0" else 2.4 for q in m]; g = ((x1-x0)-sum(L))/(len(L)-1)
+        if g < 1.9: L = [5.2 if q == "0" else 2 for q in m]; g = ((x1-x0)-sum(L))/(len(L)-1)
+        p = x0
+        for q, l in zip(m, L): n([(p, ym), (p+l, ym)] if q == "0" else [(p+l/2, ym-4), (p+l/2, ym+4)], "k", .6, 4); p += l+g
+        c(x, 1060, str(so_), color=XAM)
+    n([(659, 943), (711, 943)], XANH, 1.1, 5)
     t = np.linspace(0, 1, 60)[:, None]; B = lambda *p: (1-t)**3*np.array(p[0])+3*t*(1-t)**2*np.array(p[1])+3*t*t*(1-t)*np.array(p[2])+t**3*np.array(p[3])
-    d = np.r_[B((419, Y+6), (440, Y+26), (455, Y+32), (490, Y+32)), B((490, Y+32), (540, Y+32), (560, Y+32), (590, Y+30)), B((590, Y+30), (650, Y+24), (632, 930), (660, 872))]
-    n(d, DO, 1.1, 3); ax.annotate("", (666, 860), (658, 877), arrowprops=dict(arrowstyle="-|>", lw=1, color=DO, mutation_scale=7), zorder=4)
+    d = np.r_[B((419, 948), (440, 962), (452, 970.5), (490, 970.5)), B((580, 970.5), (645, 970.5), (671, 920), (681, 863))]
+    n(d, DO, 1, 3); n([(669, 871), (682, 861), (686, 877)], DO, 1, 4)
     W = lambda P: np.array(P, float)@np.array([[.88, -.47], [.47, .88]])+(686, 825)
     yy = np.linspace(-16, 16, 20); ax.fill(*W(np.c_[9-9*(yy/16)**2, yy]).T, fc=DON, ec=DO, lw=.8, zorder=5); n(W([(0, -16), (-24, 0), (0, 16)]), DO, .8, 5); ax.fill(*W([(13, -9), (22, -9), (22, 9), (13, 9)]).T, fc=DON, ec=DO, lw=.8, zorder=5)
-    for x, b, s in ((196, 60, "(a)"), (110, 330, "(b)"), (1120, 232, "(c)"), (680, 218, "(d)"), (10, 905, "(e)")): c(x, b, s, fontsize=9)
+    for x, b, s in ((196, 60, "(a)"), (110, 330, "(b)"), (1000, 232, "(c)"), (680, 218, "(d)"), (12, 880, "(e)")): c(x, b, s, fontsize=9)
     luu(fig, "ch1/figPioneer.pdf")
 
 def figFineStructure():
