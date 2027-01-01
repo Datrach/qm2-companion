@@ -10,11 +10,12 @@ def P(t,*v): print(f"{t:<34}",*[f"{x:.5g}" if isinstance(x,(float,int,np.floatin
 print("== 1"); T=2.72548; P("CMB lmax mm, numax GHz, c/lmax GHz, n/cm3",2.897772e-3/T*1e3,2.821439*k*T/h/1e9,c/(2.897772e-3/T)/1e9,16*np.pi*zeta(3)*(k*T/h/c)**3/1e6)
 P("cho doi co dien 1uW/m2, 1e-20m2, 2.29eV: s, ngay",2.29*e/1e-26,2.29*e/1e-26/86400); P("21 as: nm",c*21e-18*1e9); P("Duane-Hunt 35kV A",h*c/(35e3*e)*1e10)
 P("Compton 135",h/m_e/c*(1-np.cos(np.radians(135)))*1e12)
+P("la cay: kJ/mol photon 680nm, hieu suat",N_A*h*c/680e-9/1e3,2805/(48*N_A*h*c/680e-9/1e3)); NS=4*np.pi*1.496e11**2*1360*500e-9/h/c; P("sao: N photon/s, nam anh sang",NS,np.sqrt(NS*.4e-4/4/np.pi/1000)/9.461e15)
 print("== 2"); P("Rutherford 7.7MeV Au fm",2*79*ke/(7.7e6*e)*1e15)
 RH=lambda M:Ry/(1+m_e/M); mD=pc['deuteron mass'][0]; lam=lambda R:1/(R*5/36)*1e9; P("Ha H, D, hieu nm",lam(RH(m_p)),lam(RH(mD)),lam(RH(m_p))-lam(RH(mD)))
 P("Ps: E eV, 1S2S nm, tau ps",Ry*h*c/e/2,1/(Ry/2*.75)*1e9,2*hbar/(alpha**5*m_e*c**2)*1e12)
 P("H109a GHz; tan so quy dao n=109,110",RH(m_p)*c*(1/109**2-1/110**2)/1e9,2*RH(m_p)*c/109**3/1e9,2*RH(m_p)*c/110**3/1e9); P("ban kinh n=109 um",109**2*a0*1e6)
-print("== 3"); M=720*u; l=h/M/200; P("C60 pm, urad, um",l*1e12,l/1e-7*1e6,l/1e-7*1.2*1e6); P("25 kDa, 53 fm: v",h/(25000*u*53e-15))
+print("== 3"); M=720.66*u; l=h/M/220; P("C60 pm, urad, um",l*1e12,l/1e-7*1e6,l/1e-7*1.2*1e6); P("25 kDa, 53 fm: v",h/(25000*u*53e-15))
 for V in(200e3,):P("200kV pm tuong doi, khong",h/np.sqrt(2*m_e*e*V*(1+e*V/2/m_e/c**2))*1e12,h/np.sqrt(2*m_e*e*V)*1e12)
 P("loang gap doi: e 0.1nm; 1g 1um (s, nam)",np.sqrt(3)*2*m_e*1e-20/hbar,np.sqrt(3)*2*1e-3*1e-12/hbar,np.sqrt(3)*2*1e-3*1e-12/hbar/yr)
 kk=4*np.log(2)*hbar/e; P("dE dt FWHM eV fs; 43as, 250as eV; T/2 800nm fs",kk*1e15,kk/43e-18,kk/250e-18,.5*800e-9/c*1e15)
@@ -48,6 +49,7 @@ print("== 5"); P("1s trong proton e, mu, ti le",4/3*(.84e-15/a0)**3,4/3*(.84e-15
 P("rp fm",np.sqrt((206.0336+.0332-202.3706)/5.2275)); f=2466061413187035.; P("1S2S Hz Rydberg, lech, tuong doi",.75*RH(m_p)*c,f-.75*RH(m_p)*c,(f-.75*RH(m_p)*c)/f)
 P("cau truc tinh te 1S-2S GHz (alpha^2)",(alpha**2*Ry*c*(1/4-5/64))*1/1e9)
 F=808/5.14220674e9; cm=219474.63; P("Stark yen ngua cm-1, n vuot, E30",-2*np.sqrt(F)*cm,np.sqrt(109677.6/(2*np.sqrt(F)*cm)),-109677.6/900)
+P("Stark bac 1, n=30: meV (4 trang thai); dinh rao meV",*[(-.5/900+1.5*30*q*F)*Ha*1e3 for q in(-29,-27,-25,-23)],-2*np.sqrt(F)*Ha*1e3)
 print("== 6"); P("Zeno n=1,2,4,8,16,32,64",*[.5*(1-np.cos(np.pi/n)**n) for n in(1,2,4,8,16,32,64)]); P("48 m ns; Imin/Imax V=.94",48/c*1e9,.06/1.94); P("IFM N=2,5,10,50",*[np.cos(np.pi/2/n)**(2*n) for n in(2,5,10,50)]); P("NH3 eV, ps",h*23.87e9/e,1/23.87e9/2*1e12)
 print("== 7"); P("SG mm moi phia, v",muB*1000*.035**2/2/(4*k*1320)*1e3,np.sqrt(4*k*1320/107.87/u)); gn=1.83247171e8
 for l_ in(1.445,1.82):P(f"n 4pi G cm lam={l_}",4*np.pi*h/m_n/(l_*1e-10)/gn*1e6)
@@ -87,3 +89,4 @@ lamb=1057.845e6*h_u
 gam=Ry*h*c/e/4*alpha**2/16*1e6
 f=lambda b: lamb-b-(2*gam+b/2-np.sqrt(4*gam*gam+2/3*gam*b+b*b/4)); b=brentq(f,.1,10); P("2s-2p cat nhau: B chinh xac, tuyen tinh (T)",b/mub,.75*lamb/mub)
 for l,t in((588.995e-9,"Na 589.0"),(656.28e-9,"H alpha")): P(f"Zeeman {t}: pm/T",l*l/h/c*muB*1e12)
+ma=4.00260325; P("Be8->2a, 3a-C12, Hoyle MeV",(8.005305-2*ma)*931.494,(3*ma-12)*931.494,7.654-(3*ma-12)*931.494)

@@ -12,9 +12,9 @@ Bản hiện nay là bản dự thảo, tác giả sẽ kiểm tra lại toàn b
 | `checks/check_answers.py` | Tính lại đáp số bằng số của nhiều bài tập, in theo thứ tự chương. |
 | `simulation/wave-packet-barrier.html` | Mô phỏng một bó sóng gặp hàng rào thế. Mở bằng trình duyệt, không cần cài đặt. |
 | `images/` | Ảnh của các hình do tác giả vẽ. Hình lấy từ nguồn khác không có ở đây. |
-| `examples/worked-examples.pdf` | 61 ví dụ có lời giải trong sách. |
-| `examples/python/` | Chín chương trình Python ngắn được in trong sách. Tên tệp cho biết chương. |
-| `solutions/exercises-and-solutions.pdf` | Toàn bộ 173 bài tập và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
+| `examples/worked-examples.pdf` | 59 ví dụ có lời giải trong sách. |
+| `examples/python/` | Tám chương trình Python ngắn được in trong sách và một chương trình về ma trận của moment động lượng. Tên tệp cho biết chương. |
+| `solutions/exercises-and-solutions.pdf` | Toàn bộ 129 bài tập và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
 | `teaching/teaching-plan.md` | Lộ trình giảng dạy cho học phần 45 tiết và 60 tiết, thứ tự phụ thuộc của các chương và gợi ý đánh giá. |
 
 ## Cài đặt và chạy
