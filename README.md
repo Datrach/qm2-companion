@@ -8,7 +8,7 @@ Bản hiện nay là bản dự thảo, tác giả sẽ kiểm tra lại toàn b
 | Thư mục | Nội dung |
 |---|---|
 | `figures/` | Chương trình Python vẽ các hình trong sách. Tên tệp cho biết chương, ví dụ `ch05_hydrogen.py`. Kiểu chữ và màu chung nằm ở `figure_style.py`. |
-| `images/` | Các hình đã vẽ xong của sách, dạng PDF, màu RGB. Tên tệp trùng với tên trong các chương trình ở `figures/`. |
+| `images/` | Các hình đã vẽ xong của sách, dạng PDF, màu RGB. Phần lớn được vẽ bằng các chương trình ở `figures/`, tên tệp trùng với tên trong chương trình. |
 | `figures/ch10_element_data.csv` | Bán kính cộng hoá trị, năng lượng ion hoá, ái lực điện tử, độ âm điện, cấu hình điện tử và nguồn gốc của 118 nguyên tố, kèm nguồn số liệu ở dòng đầu. |
 | `checks/check_answers.py` | Tính lại đáp số bằng số của nhiều bài tập, in theo thứ tự chương. |
 | `simulation/wave-packet-barrier.html` | Mô phỏng một bó sóng gặp hàng rào thế. Mở bằng trình duyệt, không cần cài đặt. |
