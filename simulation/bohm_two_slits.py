@@ -1,6 +1,6 @@
 """Hình 13.2 của sách: quỹ đạo của điện tử sau hai khe theo cơ học Bohm.
 
-Quỹ đạo không được vẽ phỏng theo mà được tính bằng cách giải phương trình sóng dẫn hướng (13.3)
+Quỹ đạo không được vẽ phỏng theo mà được tính bằng cách giải phương trình sóng dẫn hướng (13.4)
 
     dx/dt = (hbar/m) Im[ (dpsi/dx)/psi ],
 

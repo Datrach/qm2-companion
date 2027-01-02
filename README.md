@@ -31,6 +31,7 @@ Không cần cài đặt gì trên máy. Có hai cách.
 1. Mở một tệp trong `examples/python/`, `ai_tasks/`, `simulation/` hoặc `checks/` ở kho này và bấm nút *Copy raw file* ở góc phải phía trên của tệp.
 2. Mở [online-python.com/pyodide](https://www.online-python.com/pyodide), xoá nội dung có sẵn trong khung soạn thảo rồi dán chương trình vào.
 3. Bấm *Run*. Lần đầu mất khoảng một phút để tải thư viện. Kết quả bằng chữ nằm ở thẻ *Terminal*, hình vẽ nằm ở thẻ *Plots*.
+   Các dấu đỏ bên lề và ở thẻ *Problems* chỉ nhắc về cách trình bày mã, ví dụ nhiều lệnh trên một dòng, không phải lỗi. Chương trình chạy đúng khi thẻ *Terminal* ghi `Return Code: 0`.
 
 Hai tệp `ai_tasks/ch09_helium_pyscf.py` và `ai_tasks/ch13_dephasing_qutip.py` cần thư viện PySCF và QuTiP, không có trong trình duyệt. Khi đó hãy dùng `ai_tasks/ch09_helium.py` và `ai_tasks/ch13_dephasing.py`, cho cùng kết quả và chỉ cần NumPy, SciPy.
 
