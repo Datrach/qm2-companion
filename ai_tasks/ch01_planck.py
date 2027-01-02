@@ -18,4 +18,4 @@ print(f"3. cực đại theo bước sóng {l_max*1e9:.1f} nm, cực đại theo
 print(f"   Rayleigh-Jeans / Planck tại 10 um: {rayleigh(1e-5)/planck(1e-5):.3f}, Wien / Planck tại 0,3 um: {wien(3e-7)/planck(3e-7):.5f}")
 l = np.linspace(1e-7, 3e-6, 800)
 for f, ten in ((planck, "Planck"), (wien, "Wien"), (rayleigh, "Rayleigh-Jeans")): plt.plot(l*1e9, f(l)*1e-12, label=ten)
-plt.ylim(0, 130); plt.xlabel("bước sóng (nm)"); plt.ylabel("kW/(m² nm)"); plt.legend(); plt.savefig("ch01_planck.png", dpi=150)
+plt.ylim(0, 130); plt.xlabel("bước sóng (nm)"); plt.ylabel("kW/(m² nm)"); plt.legend(); plt.savefig("ch01_planck.png", dpi=150); plt.show()

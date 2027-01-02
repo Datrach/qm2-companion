@@ -4,8 +4,6 @@ Mỗi điện tử để lại một chấm. Vị trí của từng chấm là n
 Chạy:  python3 cover_double_slit.py
 Kết quả là tệp double_slit.png trong thư mục đang mở. Cần numpy, matplotlib."""
 import numpy as np
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RATIO = 5.2                                         # khoảng cách hai khe chia cho bề rộng khe
@@ -42,3 +40,4 @@ if __name__ == "__main__":
     fig.tight_layout()
     fig.savefig("double_slit.png", dpi=200)
     print("double_slit.png")
+    plt.show()

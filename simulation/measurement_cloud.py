@@ -7,8 +7,6 @@ Chạy:  python3 measurement_cloud.py
 Kết quả là tệp measurement_cloud.png trong thư mục đang mở. Cần numpy, scipy, matplotlib."""
 import argparse
 import numpy as np
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.special import genlaguerre, factorial
 
@@ -50,7 +48,7 @@ if __name__ == "__main__":
     a.add_argument("--states", nargs="+", default=["1s", "2s", "2pz", "3dz2"])
     a.add_argument("--dots", type=int, default=2000)
     a.add_argument("--seed", type=int, default=11)
-    a = a.parse_args()
+    a = a.parse_known_args()[0]
     for s in a.states:
         if not s[0].isdigit() or s[1:] not in ANGULAR or "spd".index(s[1]) >= int(s[0]):
             raise SystemExit(f"Không có trạng thái {s}. Các phần góc có sẵn: {', '.join(ANGULAR)}.")
@@ -83,3 +81,4 @@ if __name__ == "__main__":
     fig.tight_layout()
     fig.savefig("measurement_cloud.png", dpi=200)
     print("measurement_cloud.png")
+    plt.show()

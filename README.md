@@ -24,8 +24,21 @@ Bản hiện nay là bản dự thảo, tác giả sẽ kiểm tra lại toàn b
 
 ## Chạy trực tuyến
 
-Không cần cài đặt gì trên máy.
+Không cần cài đặt gì trên máy. Có hai cách.
+
+**Cách 1. Chạy từng chương trình trong trình duyệt.**
+
+1. Mở một tệp trong `examples/python/`, `ai_tasks/`, `simulation/` hoặc `checks/` ở kho này và bấm nút *Copy raw file* ở góc phải phía trên của tệp.
+2. Mở [online-python.com/pyodide](https://www.online-python.com/pyodide), xoá nội dung có sẵn trong khung soạn thảo rồi dán chương trình vào.
+3. Bấm *Run*. Lần đầu mất khoảng một phút để tải thư viện. Kết quả bằng chữ nằm ở thẻ *Terminal*, hình vẽ nằm ở thẻ *Plots*.
+
+Hai tệp `ai_tasks/ch09_helium_pyscf.py` và `ai_tasks/ch13_dephasing_qutip.py` cần thư viện PySCF và QuTiP, không có trong trình duyệt. Khi đó hãy dùng `ai_tasks/ch09_helium.py` và `ai_tasks/ch13_dephasing.py`, cho cùng kết quả và chỉ cần NumPy, SciPy.
+
+Các chương trình trong `figures/` dùng chung nhiều tệp nên phải chạy theo cách 2.
+
+**Cách 2. Chạy cả kho trên Google Colab.**
 Mở [Google Colab](https://colab.research.google.com), tạo một sổ tay mới, chép các dòng sau vào một ô rồi bấm nút chạy.
+Các dòng bắt đầu bằng `!` và `%` là lệnh riêng của Colab, dán vào trang Python khác sẽ báo lỗi.
 
 ```
 !git clone https://github.com/Datrach/qm2-companion
@@ -35,7 +48,7 @@ Mở [Google Colab](https://colab.research.google.com), tạo một sổ tay m�
 !python figures/ch05_hydrogen.py     # vẽ các hình của chương 5 vào thư mục fig/ch1
 ```
 
-Các chương trình của chương 9 và chương 13 trong `ai_tasks/` cần thêm dòng `!pip install pyscf qutip`.
+Muốn dùng bản PySCF và QuTiP thì thêm dòng `!pip install pyscf qutip`.
 
 ## Tự kiểm tra một kết quả
 

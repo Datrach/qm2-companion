@@ -18,4 +18,4 @@ for ten, p in (("hai khe", hai), ("một khe", mot), ("cộng cường độ", c
 v = mau(hai, 200000); print("3. tương quan giữa hai điện tử liên tiếp:", round(np.corrcoef(v[:-1], v[1:])[0, 1], 4))
 fig, ax = plt.subplots(1, 4, figsize=(10, 2.6), sharey=True)
 for a, n in zip(ax, (10, 100, 1000, 10000)): a.plot(mau(hai, n), rng.random(n), "k.", ms=1.5 if n < 5000 else .5); a.set_title(n); a.set_yticks([])
-fig.savefig("ch03_tonomura.png", dpi=150)
+fig.savefig("ch03_tonomura.png", dpi=150); plt.show()

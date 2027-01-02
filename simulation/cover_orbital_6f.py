@@ -8,8 +8,6 @@ Chạy:  python3 cover_orbital_6f.py                      (n, l, m = 6, 3, 1 nh�
 Kết quả là một tệp PNG trong thư mục đang mở. Cần numpy, scipy, matplotlib."""
 import argparse
 import numpy as np
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.special import genlaguerre, lpmv
 
@@ -43,7 +41,7 @@ if __name__ == "__main__":
     a.add_argument("--m", type=int, default=1)
     a.add_argument("--dots", type=int, default=60000)
     a.add_argument("--seed", type=int, default=3)
-    a = a.parse_args()
+    a = a.parse_known_args()[0]
     if not (a.n >= 1 and 0 <= a.l < a.n and 0 <= a.m <= a.l):
         raise SystemExit("Cần n >= 1, 0 <= l < n và 0 <= m <= l.")
     x, z, plus = sample(a.n, a.l, a.m, a.dots, a.seed)
@@ -61,3 +59,4 @@ if __name__ == "__main__":
     name = f"orbital_{a.n}{'spdfghik'[a.l] if a.l < 8 else 'l'+str(a.l)}_m{a.m}.png"
     fig.savefig(name, dpi=250)
     print(name, "|", a.dots, "chấm |", f"khoảng cách trung bình đến hạt nhân trong mặt cắt {np.hypot(x, z).mean():.1f} a0")
+    plt.show()

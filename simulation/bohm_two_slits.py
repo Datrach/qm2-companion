@@ -15,11 +15,9 @@ Chương trình còn kiểm tra hai tính chất nêu trong sách:
 
 Chạy:  python3 bohm_two_slits.py            vẽ hình, kết quả là tệp bohm_two_slits.png
        python3 bohm_two_slits.py --paths 60   đổi số quỹ đạo qua mỗi khe
-Cần numpy, scipy, matplotlib."""
+Chạy được trên trang Python trực tuyến, xem README.md. Cần numpy, scipy, matplotlib."""
 import argparse
 import numpy as np
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
 from scipy.stats import norm
@@ -85,10 +83,11 @@ def draw(number, name="bohm_two_slits.png"):
     b.set(xticks=[], xlabel=r"$|\psi|^2$ trên màn")
     fig.savefig(name, dpi=200, bbox_inches="tight")
     print(name)
+    plt.show()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Quỹ đạo Bohm sau hai khe")
     parser.add_argument("--paths", type=int, default=22, help="số quỹ đạo qua mỗi khe (trong sách: 22)")
     check()
-    draw(parser.parse_args().paths)
+    draw(parser.parse_known_args()[0].paths)

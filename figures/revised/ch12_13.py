@@ -31,7 +31,7 @@ def figTransmon():
 def figBB84():
     f, (a, b) = plt.subplots(1, 2, figsize=(.96*RONG, .42*RONG), gridspec_kw=dict(width_ratios=[1.5, 1])); trong(a, (-.9, 9.1), (-3.6, 2.9))
     for x, t, c in ((.3, "An", XANH), (7.9, "Bích", XANH)): a.add_patch(Rectangle((x-.95, -.65), 1.9, 1.3, fc="#DCE9F2", ec="k", lw=1)); a.text(x, 0, t, ha="center", va="center")
-    a.add_patch(Rectangle((3.25, -.5), 1.7, 1.0, fc=DON, ec=DO, lw=1)); a.text(4.1, 0, "Cao", ha="center", va="center", color="k")
+    a.add_patch(Rectangle((3.25, -.5), 1.7, 1.0, fc=DON, ec=DO, lw=1)); a.text(4.1, 0, "Cường", ha="center", va="center", color="k")
     for p, q in ((1.25, 3.25), (4.95, 6.95)): mt(a, (p, 0), (q, 0), DO, 1.3, 8)
     a.text(4.1, -.92, "kênh lượng tử", ha="center", va="center", fontsize=8, color=DO)
     a.plot([.3, .3, 7.9, 7.9], [.65, 1.45, 1.45, .65], color="k", lw=1); a.text(4.1, 1.9, "kênh cổ điển (công khai)", ha="center", va="center", fontsize=8)
