@@ -14,8 +14,9 @@ Bản hiện nay là bản dự thảo, tác giả sẽ kiểm tra lại toàn b
 | `simulation/cover_orbital_6f.py` | Mô phỏng đã tạo ra hình bìa trước của sách, mỗi chấm là một vị trí của điện tử ở trạng thái 6f của hydrogen. Chọn được trạng thái khác bằng `--n --l --m`. |
 | `simulation/cover_double_slit.py` | Vân giao thoa hai khe hiện dần khi số điện tử tăng, như ở bìa sau. |
 | `simulation/measurement_cloud.py` | Mô phỏng các phép đo vị trí của điện tử trong nguyên tử hydrogen (hình 5.13), so sánh khoảng cách trung bình đo được với lí thuyết. |
+| `simulation/bohm_two_slits.py` | Quỹ đạo của điện tử sau hai khe theo cơ học Bohm (hình 13.2), tính từ phương trình sóng dẫn hướng. Chương trình tự kiểm tra rằng các quỹ đạo không cắt nhau và phân bố trên màn đúng bằng bình phương modulus của hàm sóng. |
 | `images/` | Ảnh của các hình do tác giả vẽ. Hình lấy từ nguồn khác không có ở đây. |
-| `examples/worked-examples.pdf` | 66 ví dụ có lời giải trong sách. |
+| `examples/worked-examples.pdf` | 67 ví dụ có lời giải trong sách. |
 | `examples/python/` | Tám chương trình Python ngắn được in trong sách và một chương trình về ma trận của moment động lượng. Tên tệp cho biết chương. |
 | `solutions/exercises-and-solutions.pdf` | Toàn bộ 136 bài tập, nguồn của từng bài và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
 | `ai_tasks/` | Chương trình mẫu cho các khung *Làm việc với AI* của 13 chương, mỗi chương trình in ra các phép tự kiểm tra nêu trong sách. |

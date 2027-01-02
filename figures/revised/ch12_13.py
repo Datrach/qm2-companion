@@ -42,14 +42,16 @@ def figBB84():
     b.set_xlim(0, 31); b.set_ylim(0, 1.02); b.set_xlabel("tỉ lệ sai $Q$ (%)"); b.set_ylabel("tỉ lệ khoá bí mật $r$"); b.set_yticks([0, .5, 1]); phay(b, "y"); b.set_xticks([0, 10, 20, 30]); b.set_title("(b)", loc="left"); luu(f, "figBB84.pdf")
 
 def figBaMenhDe():
-    f, a = plt.subplots(figsize=(1.0*RONG, .46*RONG)); trong(a, (-6.1, 6.1), (-2.75, 2.85))
-    P = [(0, 1.45, "1", "Hàm sóng mô tả\nđầy đủ trạng thái", XANH), (-2.55, -1.15, "2", "Phương trình\ntuyến tính", DO), (2.55, -1.15, "3", "Một kết quả\nxác định", LUC)]
-    a.add_patch(Polygon([p[:2] for p in P], closed=True, fc="#F4F4F4", ec="k", lw=1.1, zorder=1)); a.text(0, -.42, "không thể\ncùng đúng", ha="center", va="center", fontsize=8.5, zorder=3)
-    for x, y, n, t, c in P: a.add_patch(Circle((x, y), .36, fc="w", ec=c, lw=1.5, zorder=4)); a.text(x, y-.02, n, ha="center", va="center", color=c, zorder=5, fontsize=9)
-    a.text(-.55, 2.05, P[0][3], ha="right", va="center", fontsize=8.5, color=XANH); a.text(-2.55, -1.72, P[1][3], ha="center", va="top", fontsize=8.5, color=DO); a.text(2.55, -1.72, P[2][3], ha="center", va="top", fontsize=8.5, color=LUC)
-    mt(a, (.5, 1.62), (1.9, 2.0), XANH, 1.1, 8); a.text(2.05, 2.05, "Bohm,\nCopenhagen, QBism", ha="left", va="center", fontsize=8.5)
-    mt(a, (-3.05, -1.15), (-3.95, -1.15), DO, 1.1, 8); a.text(-4.05, -1.15, "GRW,\nDiósi–Penrose", ha="right", va="center", fontsize=8.5)
-    mt(a, (3.05, -1.15), (3.95, -1.15), LUC, 1.1, 8); a.text(4.05, -1.15, "đa thế giới", ha="left", va="center", fontsize=8.5); luu(f, "figBaMenhDe.pdf")
+    f, a = plt.subplots(figsize=(1.0*RONG, .52*RONG)); trong(a, (-6.1, 6.1), (-2.95, 3.4))
+    R = 2.15; P = [(R*np.cos(np.radians(g)), R*np.sin(np.radians(g))) for g in (90, 210, 330)]      # tam giác đều
+    a.add_patch(Polygon(P, closed=True, fc="none", ec="k", lw=1.1, zorder=1)); a.text(0, 0, "không thể\ncùng đúng", ha="center", va="center", fontsize=8.5)
+    for (x, y), n, c in zip(P, "123", (XANH, DO, LUC)): a.add_patch(Circle((x, y), .36, fc="w", ec=c, lw=1.5, zorder=4)); a.text(x, y-.02, n, ha="center", va="center", color=c, zorder=5, fontsize=9)
+    (x1, y1), (x2, y2), (x3, y3) = P
+    a.text(-.55, y1+.35, "Hàm sóng mô tả\nđầy đủ trạng thái", ha="right", va="center", fontsize=8.5, color=XANH)
+    a.text(x2, y2-.57, "Phương trình\ntuyến tính", ha="center", va="top", fontsize=8.5, color=DO); a.text(x3, y3-.57, "Một kết quả\nxác định", ha="center", va="top", fontsize=8.5, color=LUC)
+    mt(a, (.5, y1+.12), (1.6, y1+.35), XANH, 1.1, 8); a.text(1.75, y1+.4, "Bohm,\nCopenhagen, QBism", ha="left", va="center", fontsize=8.5)
+    mt(a, (x2-.5, y2), (x2-1.4, y2), DO, 1.1, 8); a.text(x2-1.5, y2, "GRW,\nDiósi–Penrose", ha="right", va="center", fontsize=8.5)
+    mt(a, (x3+.5, y3), (x3+1.4, y3), LUC, 1.1, 8); a.text(x3+1.5, y3, "đa thế giới", ha="left", va="center", fontsize=8.5); luu(f, "figBaMenhDe.pdf")
 
 def figSoNhanh():
     from scipy.stats import binom

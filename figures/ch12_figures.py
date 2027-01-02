@@ -15,7 +15,7 @@ def do(ax, x, y, r=.36):
     ax.add_patch(Rectangle((x-r, y-r), 2*r, 2*r, fc="#EEEEEE", ec="k", lw=.9, zorder=4)); ax.add_patch(Arc((x, y-.14), .46, .46, theta1=0, theta2=180, color="k", lw=.9, zorder=5)); mt(ax, (x, y-.14), (x+.17, y+.22), "k", .8, 5, zorder=6)
 def figMachCong():
     f, (a, b) = plt.subplots(1, 2, figsize=(.88*RONG, .37*RONG), gridspec_kw=dict(width_ratios=[1, 1.5])); trong(a, (-1.45, 1.75), (-1.45, 1.55)); trong(b, (-1.3, 5.4), (-2.45, 2.0))
-    a.add_patch(Circle((0, 0), 1, fc="#F4F8FB", ec="k", lw=1)); a.add_patch(Arc((0, 0), 2, .62, theta1=180, theta2=360, color=XAM, lw=.8)); a.add_patch(Arc((0, 0), 2, .62, theta1=0, theta2=180, color=XAM, lw=.8, ls=(0, (3, 2))))
+    a.add_patch(Circle((0, 0), 1, fc="none", ec="k", lw=1)); a.add_patch(Arc((0, 0), 2, .62, theta1=180, theta2=360, color=XAM, lw=.8)); a.add_patch(Arc((0, 0), 2, .62, theta1=0, theta2=180, color=XAM, lw=.8, ls=(0, (3, 2))))
     a.plot([-1.15*2**-.5, 1.3*2**-.5], [-1.15*2**-.5, 1.3*2**-.5], color="k", lw=.9, ls=(0, (4, 2))); mt(a, (0, 0), (0, 1), XANH, 1.6, 9); mt(a, (0, 0), (1, 0), DO, 1.6, 9)
     a.text(0, 1.1, r"$|0\rangle$", ha="center", va="bottom", color=XANH); a.text(1.08, 0, r"$|+\rangle$", ha="left", va="center", color=DO); a.plot([0], [-1], ".k", ms=5); a.text(0, -1.1, r"$|1\rangle$", ha="center", va="top")
     # đường đi thật của mũi trạng thái: quay góc p quanh trục (x+z)/sqrt2, phồng ra phía trước mặt cầu

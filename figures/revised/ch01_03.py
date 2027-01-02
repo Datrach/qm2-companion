@@ -164,28 +164,35 @@ def heisenberg():
     a.annotate("Không có trạng thái nào\n"+r"$\Delta x\,\Delta p_x<\hbar/2$", (.42, .35), (-.25, .35), ha="right", va="center", color=DO, fontsize=7.5, annotation_clip=False, arrowprops=dict(arrowstyle="-|>", color=DO, lw=.7, mutation_scale=7)); luu(fig, "figHeisenberg.pdf")
 
 def tem_sem():
-    fig, a = plt.subplots(figsize=(4.5, 2.35)); a.axis("off"); a.set(xlim=(-3.05, 6.35), ylim=(-.25, 5.0))
-    def ong(x, y, w=.5):                                  # thấu kính từ: hai nửa cuộn dây ở hai bên chùm tia
+    """Đường biên của chùm điện tử. Thấu kính từ luôn hội tụ, nên ở mỗi thấu kính biên của chùm chỉ bẻ về phía trục."""
+    fig, a = plt.subplots(figsize=(4.6, 2.75)); a.axis("off"); a.set(xlim=(-3.15, 6.6), ylim=(-.15, 5.75))
+    def ong(x, y, w=.5):
         for s in (-1, 1):
-            p = Rectangle((x+s*w-(.34 if s < 0 else 0), y-.17), .34, .34, fc="#DDDDDD", ec="k", lw=.7); a.add_patch(p)
-            a.plot([x+s*w+(0 if s > 0 else -.34), x+s*w+(.34 if s > 0 else 0)], [y-.17, y+.17], color="k", lw=.5); a.plot([x+s*w+(0 if s > 0 else -.34), x+s*w+(.34 if s > 0 else 0)], [y+.17, y-.17], color="k", lw=.5)
-    def sung(x): a.add_patch(Polygon([(x-.28, 4.72), (x+.28, 4.72), (x+.07, 4.32), (x-.07, 4.32)], fc="#8A8A8A", ec="k", lw=.7))
-    def tia(x, P, m=XANH, al=.18, lw=.9, tam=None):       # P: (y, nửa bề rộng)
-        P = np.array(P, float); q = tam if tam is not None else np.zeros(len(P)); a.fill_betweenx(P[:, 0], x+q-P[:, 1], x+q+P[:, 1], color=m, alpha=al, lw=0)
+            l = x+s*w-(.34 if s < 0 else 0); a.add_patch(Rectangle((l, y-.17), .34, .34, fc="none", ec="k", lw=.8)); a.plot([l, l+.34], [y-.17, y+.17], "k", lw=.5); a.plot([l, l+.34], [y+.17, y-.17], "k", lw=.5)
+    def sung(x): a.add_patch(Polygon([(x-.28, 5.4), (x+.28, 5.4), (x+.07, 5.0), (x-.07, 5.0)], fc="none", ec="k", lw=1))
+    def tia(x, P, m=XANH, al=.18, lw=.9, tam=0):
+        P = np.array(P, float); q = np.zeros(len(P))+tam; a.fill_betweenx(P[:, 0], x+q-P[:, 1], x+q+P[:, 1], color=m, alpha=al, lw=0)
         for s in (-1, 1): a.plot(x+q+s*P[:, 1], P[:, 0], color=m, lw=lw)
     def ten(x, y, s, ha, x1): a.text(x, y, s, ha=ha, va="center", fontsize=7.5); a.plot([x+(.06 if ha == "right" else -.06), x1], [y, y], color=XAM, lw=.5)
-    X = 0; sung(X); tia(X, [(4.3, 0), (3.72, .3), (2.95, .2)]); tia(X, [(2.87, .2), (2.35, .28), (1.72, 0), (1.12, .22), (.16, .75)])
-    ong(X, 3.72); ong(X, 2.35); ong(X, 1.12); a.add_patch(Rectangle((X-.55, 2.87), 1.1, .08, fc=DO, ec="none", zorder=4)); a.add_patch(Rectangle((X-.95, .02), 1.9, .13, fc="k", ec="none"))
-    for y, s, x1 in ((4.52, "súng điện tử", -.3), (3.72, "thấu kính hội tụ", -.9), (2.91, "mẫu mỏng", -.6), (2.35, "vật kính", -.9), (1.12, "thấu kính phóng", -.9), (.085, "màn huỳnh quang\nhoặc cảm biến", -1.0)): ten(-1.2, y, s, "right", x1)
-    X = 3.15; sung(X); tia(X, [(4.3, 0), (3.72, .3), (3.05, .05), (2.0, .26), (.86, .0)], tam=np.array([0, 0, 0, 0, 0]))
-    tia(X, [(2.5, .165), (2.0, .2), (.86, 0)], m=XAM, al=.10, lw=.5, tam=np.array([0, -.13, -.5]))
-    ong(X, 3.72); ong(X, 1.75)
-    for s in (-1, 1): a.add_patch(Rectangle((X+s*.5-(.2 if s < 0 else 0), 2.38), .2, .26, fc=DON, ec=DO, lw=.8))
-    a.add_patch(Rectangle((X-.85, .3), 1.7, .55, fc="#EFEFEF", ec="k", lw=.8)); a.annotate("", (X-.62, 1.0), (X+.1, 1.0), arrowprops=dict(arrowstyle="<|-|>", color="k", lw=.7, mutation_scale=6, shrinkA=0, shrinkB=0))
-    a.add_patch(Polygon([(X+1.02, 1.2), (X+1.3, 1.42), (X+1.3, .92), (X+1.06, .98)], fc="#8A8A8A", ec="k", lw=.7))
-    for p in ((.98, 1.02), (.96, 1.2)): a.annotate("", (X+p[0], p[1]), (X+.06, .89), arrowprops=dict(arrowstyle="-|>", color=DO, lw=.9, mutation_scale=6, shrinkA=0, shrinkB=0, connectionstyle="arc3,rad=-.22"))
-    for y, s, x1 in ((4.52, "súng điện tử", .3), (3.72, "thấu kính hội tụ", .9), (2.51, "cuộn quét", .76), (1.75, "vật kính", .9), (1.17, "cảm biến điện tử\nthứ cấp", 1.34), (.45, "mẫu dày", .9)): ten(X+1.45, y, s, "left", X+x1)
-    a.text(0, 4.86, "(a) TEM, 200 kV", ha="center", va="bottom", fontsize=8.5); a.text(3.15, 4.86, "(b) SEM, 1–30 kV", ha="center", va="bottom", fontsize=8.5); luu(fig, "figTEMSEM.pdf")
+    # (a) TEM: chiếu chùm song song qua mẫu, vật kính hội tụ tại mặt phẳng tiêu sau, kính trung gian và kính phóng phóng to ảnh
+    sung(0); tia(0, [(5.0, 0), (4.35, .26), (3.05, .26), (2.5, 0), (1.95, .26), (1.5, 0), (.14, .8)])
+    for y in (4.35, 3.05, 1.95): ong(0, y)
+    a.add_patch(Rectangle((-.55, 3.55), 1.1, .08, fc=DO, ec="none", zorder=4)); a.add_patch(Rectangle((-.95, .0), 1.9, .13, fc="k", ec="none"))
+    a.plot([-.55, .55], [2.5, 2.5], color="k", lw=.7)
+    for y, s, x1 in ((5.2, "súng điện tử", -.3), (4.35, "thấu kính hội tụ", -.9), (3.59, "mẫu mỏng", -.6), (3.05, "vật kính", -.9), (2.5, "mặt phẳng nhiễu xạ", -.6), (1.95, "kính trung gian\nvà kính phóng", -.9), (.07, "màn huỳnh quang\nhoặc cảm biến", -1.0)): ten(-1.2, y, s, "right", x1)
+    # (b) SEM: hai tầng cuộn quét làm chùm tia quay quanh tâm của vật kính, vật kính hội tụ chùm tia trên mặt mẫu
+    X = 3.3; sung(X); yL, yS = 1.95, .8
+    tia(X, [(5.0, 0), (4.35, .26), (3.75, 0), (yL, .26), (yS, 0)])
+    Y = np.array([3.1, 2.55, yL, yS]); r = .26*(3.75-Y)/(3.75-yL); r[-1] = 0; k = .42/(yL-yS); tia(X, np.c_[Y, r], m=XAM, al=.10, lw=.6, tam=np.array([0, -k*(2.55-yL), 0, .42]))
+    ong(X, 4.35); ong(X, yL)
+    for y in (3.1, 2.55):
+        for s in (-1, 1): a.add_patch(Rectangle((X+s*.6-(.2 if s < 0 else 0), y-.13), .2, .26, fc="none", ec=DO, lw=1.1))
+    a.add_patch(Rectangle((X-.85, .25), 1.7, .55, fc="none", ec="k", lw=1)); a.annotate("", (X-.5, .6), (X+.5, .6), arrowprops=dict(arrowstyle="<|-|>", color="k", lw=.7, mutation_scale=6, shrinkA=0, shrinkB=0))
+    a.add_patch(Polygon([(X+1.02, 1.2), (X+1.3, 1.42), (X+1.3, .92), (X+1.06, .98)], fc="none", ec="k", lw=1))
+    for p in ((1.0, 1.02), (.98, 1.18)): a.annotate("", (X+p[0], p[1]), (X+.05, .84), arrowprops=dict(arrowstyle="-|>", color=DO, lw=.9, mutation_scale=6, shrinkA=0, shrinkB=0, connectionstyle="arc3,rad=-.3"))
+    for y, s, x1 in ((5.2, "súng điện tử", .3), (4.35, "thấu kính hội tụ", .9), (2.825, "hai tầng\ncuộn quét", .98), (1.95, "vật kính", .9), (1.17, "cảm biến điện tử\nthứ cấp", 1.34), (.52, "mẫu dày", .9)): ten(X+1.5, y, s, "left", X+x1)
+    a.plot([X+.9, X+.98, X+.98, X+.9], [3.1, 3.1, 2.55, 2.55], color=XAM, lw=.5)
+    a.text(0, 5.52, "(a) TEM", ha="center", va="bottom", fontsize=8.5); a.text(X, 5.52, "(b) SEM", ha="center", va="bottom", fontsize=8.5); luu(fig, "figTEMSEM.pdf")
 
 if __name__ == "__main__":
     F = dict(vat_den=vat_den, khong_gian_pha=khong_gian_pha, nguyen_tu=nguyen_tu, xoan_oc=xoan_oc, muc_nang_luong=muc_nang_luong, song_dung=song_dung, bo_song_4=bo_song_4, bo_song_gauss=bo_song_gauss, lan_toa=lan_toa, young=young, heisenberg=heisenberg, tem_sem=tem_sem)
