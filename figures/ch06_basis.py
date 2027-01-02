@@ -61,10 +61,11 @@ def figDoHoThe():
     b.set_xlabel("$x/L$"); b.set_ylabel(r"$|\psi|^2$ (1/$L$)"); b.text(.585, 6.2, "ngay sau\nkhi đo", color=XANH, fontsize=7.5, va="center"); b.text(.16, 1.75, "trước\nkhi đo", color=XAM, fontsize=7.5, va="bottom", ha="center"); b.set_ylim(0, 9); b.set_yticks([0, 2, 4, 6, 8]); b.set_title("(a) đo vị trí", loc="left")
     b = a[0, 1]; m = n[:15]; b.vlines(m, 0, c[:15]**2, color=XANH, lw=3); b.set_xlabel("$n$"); b.set_ylabel("xác suất có $E_n$"); b.set_xticks([1, 3, 5, 7, 9, 11]); b.set_xlim(0, 12); b.set_ylim(0, .55); b.set_title("(b) rồi đo năng lượng", loc="left")
     for i in (1, 3, 5): b.text(i+.3, c[i-1]**2+.012, so(c[i-1]**2, 2), fontsize=7.5)
-    b = a[1, 0]
-    for t, st, co in ((0, "-", XANH), (.02, "-.", LUC), (.05, "--", DO)):
-        psi = sum(ci*en(i+1, x)*np.exp(-1j*(i+1)**2*np.pi*2*t/1.0) for i, ci in enumerate(c)); b.plot(x, abs(psi)**2, color=co, ls=st, label="$t$ = 0" if t == 0 else f"$t$ = {so(t, 2)} "+r"$T_1$")
-    b.set_xlabel("$x/L$"); b.set_ylabel(r"$|\psi|^2$ (1/$L$)"); b.legend(loc="upper right", handlelength=1.6, borderaxespad=0, fontsize=7.2, labelspacing=.2); b.set_ylim(0, 9); b.set_yticks([0, 2, 4, 6, 8]); b.set_title("(c) sau phép đo", loc="left")
+    b = a[1, 0]; b.fill_between(x, g**2, color="#D9D9D9", lw=0)
+    for t, co, lw in ((.02, XANH, 1.5), (.05, DO, 1.5)):
+        psi = sum(ci*en(i+1, x)*np.exp(-1j*(i+1)**2*np.pi*2*t/1.0) for i, ci in enumerate(c)); b.plot(x, abs(psi)**2, color=co, lw=lw, label=f"$t$ = {so(t, 2)} "+r"$T_1$")
+    b.text(.62, 1.9, "$t$ = 0", color="#444444", fontsize=7.5); b.legend(loc="upper center", ncol=2, handlelength=1.3, borderaxespad=.1, fontsize=7.2, columnspacing=1.2)
+    b.set_xlabel("$x/L$"); b.set_ylabel(r"$|\psi|^2$ (1/$L$)"); b.set_ylim(0, 2.6); b.set_yticks([0, 1, 2]); b.set_title("(c) sau phép đo", loc="left")
     b = a[1, 1]; ss = np.geomspace(.015, .3, 40); E = []
     for q in ss:
         g = np.exp(-(x-.5)**2/4/q**2)*en(1, x); g /= np.sqrt(np.trapezoid(g**2, x)); E.append(np.trapezoid(np.gradient(g, x)**2, x)/np.pi**2)
