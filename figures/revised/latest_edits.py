@@ -28,19 +28,18 @@ def figSGnoitiep():
     sua(C7, "figSGnoitiep", ('fc=XANHN if t == "z" else DON, ec="k", lw=.8', 'fc="none", ec=c, lw=1.9'))
     sua(C7, "figMagMoElec", ('fc="#F1F5F8" if dien else "#FBF1EF", ec=XAM, lw=.9', 'fc="none", ec=XAM, lw=1'))
 def figHaiHat():
-    """Mật độ xác suất, màu cho biết dấu của hàm sóng, độ đậm cho biết độ lớn."""
+    """Mật độ xác suất, một màu xanh từ nhạt đến đậm."""
     from matplotlib.colors import ListedColormap, BoundaryNorm
     fig, A = plt.subplots(1, 3, figsize=(114*MM, 42*MM), sharey=True, gridspec_kw=dict(wspace=.1)); x = np.linspace(0, 1, 401); X, Y = np.meshgrid(x, x)
-    f = lambda n, t: np.sqrt(2)*np.sin(n*np.pi*t); muc = np.array([-5, -4, -3, -2, -1, -.5, .5, 1, 2, 3, 4, 5])
-    mau = ["#9E2416", "#B94A3C", "#D07C70", "#E3ABA2", "#F4DAD5", "#FFFFFF", "#DCEAF3", "#AFCFE3", "#7BAFD0", "#40749A", "#0F527F"]; cm, nr = ListedColormap(mau), BoundaryNorm(muc, 11)
+    f = lambda n, t: np.sqrt(2)*np.sin(n*np.pi*t); muc = np.array([0, .5, 1, 2, 3, 4, 5])
+    cm, nr = ListedColormap(["#FFFFFF", "#DCEAF3", "#AFCFE3", "#7BAFD0", "#40749A", "#0F527F"]), BoundaryNorm(muc, 6)
     for ax, s, t in zip(A, (0, 1, -1), ("(a) phân biệt được", "(b) boson", "(c) fermion")):
-        p = (f(1, X)*f(2, Y)+s*f(1, Y)*f(2, X))/np.sqrt(1+s*s); P = np.sign(p)*p*p; print(t, P.min(), P.max())
-        im = ax.contourf(X, Y, P, levels=muc, cmap=cm, norm=nr); ax.contour(X, Y, P, levels=[v for v in muc if v], colors="k", linewidths=.35, linestyles="-")
+        P = ((f(1, X)*f(2, Y)+s*f(1, Y)*f(2, X))/np.sqrt(1+s*s))**2; print(t, P.max(), "chuẩn hoá", P.mean()*(401/400)**2)
+        im = ax.contourf(X, Y, P, levels=muc, cmap=cm, norm=nr); ax.contour(X, Y, P, levels=muc[1:], colors="k", linewidths=.35)
         ax.plot([0, 1], [0, 1], c="k", lw=.8, ls=(0, (4, 2))); ax.set_aspect("equal"); ax.set_title(t, fontsize=8.5)
         ax.set_xticks([0, .5, 1], ["0", "0,5", "1"]); ax.set_yticks([0, .5, 1], ["0", "0,5", "1"]); ax.set_xlabel("$x_1/a$")
         for q in ax.spines.values(): q.set_visible(True)
-    A[0].set_ylabel("$x_2/a$"); cb = fig.colorbar(im, ax=A, shrink=.95, pad=.02, spacing="uniform", ticks=[-5, -3, -1, 1, 3, 5]); cb.ax.set_yticklabels(["5", "3", "1", "1", "3", "5"]); cb.ax.tick_params(labelsize=7.5)
-    cb.ax.text(4.6, .77, r"$\psi>0$", transform=cb.ax.transAxes, fontsize=8, va="center", color=XANH); cb.ax.text(4.6, .23, r"$\psi<0$", transform=cb.ax.transAxes, fontsize=8, va="center", color=DO)
+    A[0].set_ylabel("$x_2/a$"); cb = fig.colorbar(im, ax=A, shrink=.95, pad=.02, spacing="uniform", ticks=[0, 1, 2, 3, 4, 5]); cb.ax.tick_params(labelsize=7.5)
     cb.ax.set_title(r"$|\psi|^2a^2$", fontsize=8); luu(fig, "figHaiHat.pdf")
 def figPhotonTopo():
     import importlib.util as u
