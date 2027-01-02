@@ -52,7 +52,31 @@ def figBaoLau():
     a.axvline(4.35e17, color="#888", lw=.9, ls=(0, (4, 2)), zorder=0); a.text(4e18, n-1.0, "tuổi vũ trụ", fontsize=7.5, ha="left", va="center", color="#444")
     for l, s, c in (bx, xn, mt_, ql): a.plot([], [], s, color=c, ms=5, label=l)
     a.legend(loc="upper right", bbox_to_anchor=(1.0, .84), fontsize=7.5, handletextpad=.3, labelspacing=.4); luu(f, "ch1/figBaoLau.pdf")
-H = [figQuyDaoBohm, figSuySup, figHapDan, figBaoLau]
+def figPhotonTopo():
+    """(a) Sợi quang cuộn theo đường xoắn ốc, (b) mặt cầu các hướng của vector sóng: độ cong Berry hướng ra ngoài và góc khối mà hướng truyền quét qua."""
+    import ch05_hybridization as h
+    f = plt.figure(figsize=(4.5, 1.95), layout="none"); XA, DO_, X_ = "#1F6C9E", "#B5121B", "#8A8A8A"; goc = np.radians(52)
+    # (a) đường xoắn ốc quanh trục z, tiếp tuyến luôn nghiêng góc 52 độ so với trục
+    ax, sang = h.o_hinh(f, [-.02, -.12, .54, 1.24], (16, -60), 1.22, f=.8)
+    t = np.linspace(0, 2.5*np.pi, 110)
+    k = .42; r_ = lambda t: np.array([k*np.cos(t), k*np.sin(t), k/np.tan(goc)*(t-1.35*np.pi)]); D = np.array([r_(q) for q in t])
+    ong = [(h.thanh(D[i], D[i+1]+(D[i+1]-D[i])*.15, .045), X_) for i in range(len(D)-1)]
+    mui = []
+    for q in np.linspace(0, 2.5*np.pi, 6):
+        e = np.array([-np.sin(q)*np.sin(goc), np.cos(q)*np.sin(goc), np.cos(goc)]); p = r_(q); mui += [(h.thanh(p, p+.46*e, .028), XA), (h.non(p+.44*e, e, .085, .2), XA)]
+    h.khoi_chung(ax, ong+mui, sang, zorder=6)
+    # (b) mặt cầu hướng
+    ax, sang = h.o_hinh(f, [.48, -.12, .54, 1.24], (16, -60), 1.22, f=.8); S = .78
+    th, ph = np.meshgrid(np.linspace(0, np.pi, 50), np.linspace(0, 2*np.pi, 73), indexing="ij"); m = lambda th, ph, S: np.stack([S*np.sin(th)*np.cos(ph), S*np.sin(th)*np.sin(ph), S*np.cos(th)], -1)
+    cac = [(h.luoi_tam_giac(m(th, ph, S)), "#9FB4C2")]; th2, ph2 = np.meshgrid(np.linspace(0, goc, 20), np.linspace(0, 2*np.pi, 73), indexing="ij"); cac.append((h.luoi_tam_giac(m(th2, ph2, S*1.012)), DO_))
+    for a, n in ((0, 1), (40, 6), (90, 8), (135, 6)):
+        for q in np.arange(n)*2*np.pi/n+.3:
+            e = m(np.radians(a), q, 1.); cac += [(h.thanh(S*e, (S+.26)*e, .016), XA), (h.non((S+.24)*e, e, .055, .14), XA)]
+    h.khoi_chung(ax, cac, sang, zorder=6)
+    ax.text(.18, 0, 1.06, r"$\mathbf{k}$", fontsize=9, color=XA, zorder=40)
+    f.text(.01, .93, "(a)", fontsize=8.5); f.text(.51, .93, "(b)", fontsize=8.5)
+    luu(f, "ch1/figPhotonTopo.pdf", dpi=400)
+H = [figPhotonTopo, figQuyDaoBohm, figSuySup, figHapDan, figBaoLau]
 if __name__ == "__main__":
     for h in H:
         if len(sys.argv) == 1 or h.__name__ in sys.argv[1:]: h()

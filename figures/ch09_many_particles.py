@@ -36,7 +36,7 @@ def figHFflow():
     fig = plt.figure(figsize=(74*MM, 77*MM)); ax = fig.add_axes([0, 0, 1, 1]); xc, w, h, bk = 31.5, 60, 8.6, 1.2
     Y = [72, 60.4, 48.8, 37.2, 25.6]
     T = ["Chọn hàm cơ sở $\\phi_q$ (STO hoặc GTO)", "Tính $H_{pq}$, $S_{pq}$, $(pq|rs)$\nvà ma trận $X$ sao cho $X^\\dagger SX=I$", "Đoán ma trận mật độ $P$ ban đầu", "$F=H+G(P)$,   $F'=X^\\dagger FX$", "Chéo hoá $F'C'=C'\\epsilon$\nrồi $C=XC'$ và tính $P$ mới"]
-    for y, t in zip(Y, T): hop(ax, xc, y, w, h, t, bo=bk)
+    for y, t in zip(Y, T): hop(ax, xc, y, w, h, t, fc="none", bo=bk)
     for a, b in zip(Y[:-1], Y[1:]): mt(ax, (xc, a-h/2), (xc, b+h/2), "k", .9, 6)
     y, a, b = 13.6, 19, 5.6
     ax.add_patch(Polygon([(xc-a, y), (xc, y+b), (xc+a, y), (xc, y-b)], fc="#FBF1EC", ec=NAU, lw=.9)); ax.text(xc, y, "$P$ mới trùng\nvới $P$ cũ?", ha="center", va="center", fontsize=7.5, linespacing=1.15)

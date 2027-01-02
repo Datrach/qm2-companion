@@ -278,21 +278,37 @@ def figKinh3D():
     b.text(4.4, -1.95, "kính", ha="center", va="center", fontsize=8); b.text(8.45, -1.95, "ảnh nhìn thấy", ha="center", va="center", fontsize=8)
     cat(f, "ch1/figKinh3D.pdf")
 def figAllyl():
-    """(a) Phân tử allyl với ba hàm 2p_z, (b) ba mức năng lượng của điện tử pi."""
-    import ch05_hybridization as h
-    f = plt.figure(figsize=(4.6, 1.85), layout="none"); nhin = (20, -74)
-    ax, sang = h.o_hinh(f, [-.05, -.13, .60, 1.25], nhin, 1.72, f=.8)
+    """(a) Liên kết sigma do các hàm sp2 nằm trên trục, (b) ba hàm 2p_z vuông góc với mặt phẳng, (c) mây điện tử pi ở mức thấp nhất, ở trên và dưới trục, (d) ba mức năng lượng của điện tử pi."""
+    import ch05_hybridization as h; from skimage.measure import marching_cubes
+    f = plt.figure(figsize=(4.7, 3.75), layout="none"); nhin = (20, -74)
     g = np.radians(62); C = np.array([[-1.39*np.sin(g), -1.39*np.cos(g), 0], [0, 0, 0], [1.39*np.sin(g), -1.39*np.cos(g), 0]])+(0, .35, 0)
     def huong(a, d): a = np.radians(a); return np.array([np.cos(a), np.sin(a), 0])*d
     g1 = np.degrees(np.arctan2(*(C[1]-C[0])[[1, 0]])); g3 = np.degrees(np.arctan2(*(C[1]-C[2])[[1, 0]]))
     Hs = [(1, C[1]+huong(90, 1.08))]+[(0, C[0]+huong(g1+s, 1.08)) for s in (120, -120)]+[(2, C[2]+huong(g3+s, 1.08)) for s in (120, -120)]
-    cac = [(h.thanh(C[i], C[i+1], .085), "#8A8A8A") for i in (0, 1)]+[(h.thanh(C[i], q, .065), "#8A8A8A") for i, q in Hs]+[(h.cau(c, .23), "#4A4A4A") for c in C]+[(h.cau(q, .15), "#D8D8D8") for _, q in Hs]
-    h.khoi_chung(ax, cac, sang, zorder=10)
-    for c in C[np.argsort(-C[:, 1])]:
-        h.thuy(ax, (0, 0, -1), 0, "#B5121B", sang, 6, dai=1.0, mu=3, tam=c); h.thuy(ax, (0, 0, 1), 0, "#B5121B", sang, 14, dai=1.0, mu=3, tam=c)
-    for i, c in enumerate(C): ax.text(c[0]+(.0), c[1], 1.28, str(i+1), fontsize=8, ha="center", va="center", zorder=30)
-    f.text(.01, .93, "(a)", fontsize=8.5)
-    b = f.add_axes([.56, .04, .43, .9]); b.set_axis_off(); b.set_xlim(-1.1, 10); b.set_ylim(-2.15, 2.5); f.text(.535, .93, "(b)", fontsize=8.5)
+    bi = [(h.cau(c, .18), "#4A4A4A") for c in C]+[(h.cau(q, .13), "#D8D8D8") for _, q in Hs]
+    khung = [(h.thanh(C[i], C[i+1], .07), "#8A8A8A") for i in (0, 1)]+[(h.thanh(C[i], q, .055), "#8A8A8A") for i, q in Hs]+bi
+    sau = C[np.argsort(-C[:, 1])]; O = [[-.03, .44, .56, .64], [.47, .44, .56, .64], [-.03, -.06, .56, .64]]
+    # (a) ba hàm sp2 của mỗi nguyên tử, hướng theo các liên kết
+    ax, sang = h.o_hinh(f, O[0], nhin, 1.72, f=.8)
+    lan = [(i, C[j]-C[i], .80) for i, j in ((0, 1), (1, 0), (1, 2), (2, 1))]+[(i, q-C[i], .80) for i, q in Hs]
+    for i, e, d in sorted(lan, key=lambda t: -C[t[0]][1]-.5*t[1][1]): h.thuy(ax, e, 1/3, "#1F6C9E", sang, 8, dai=d, mu=5, tam=C[i])
+    h.khoi_chung(ax, bi, sang, zorder=12)
+    # (b) ba hàm 2p_z
+    ax, sang = h.o_hinh(f, O[1], nhin, 1.72, f=.8)
+    for c in sau: h.thuy(ax, (0, 0, -1), 0, "#B5121B", sang, 6, dai=1.0, mu=4, tam=c)
+    h.khoi_chung(ax, khung, sang, zorder=10)
+    for c in sau: h.thuy(ax, (0, 0, 1), 0, "#B5121B", sang, 14, dai=1.0, mu=4, tam=c)
+    for i, c in enumerate(C): ax.text(c[0], c[1], 1.28, str(i+1), fontsize=8, ha="center", va="center", zorder=30)
+    # (c) mặt đẳng mức của tổ hợp (1, căn 2, 1)/2 của ba hàm 2p_z, điện tích hiệu dụng 3,25, đơn vị angstrom
+    ax, sang = h.o_hinh(f, O[2], nhin, 1.72, f=.8); n = 90; x, y, z = (np.linspace(-a, a, n) for a in (2.4, 2., 1.6)); X, Y, Z = np.meshgrid(x, y, z, indexing="ij")
+    P = sum(c*Z*np.exp(-3.25/2/.529*np.sqrt((X-q[0])**2+(Y-q[1])**2+Z**2)) for c, q in zip((.5, .5**.5, .5), C))
+    V, F, _, _ = marching_cubes(P, .30*P.max(), spacing=[a[1]-a[0] for a in (x, y, z)]); T = (V+(x[0], y[0], z[0]))[F]
+    N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T if (N*(T.mean(1)-T.mean(1).mean(0))).sum() > 0 else T[:, ::-1]
+    h.khoi_chung(ax, [((T*(1, 1, -1))[:, ::-1], "#B5121B")], sang, zorder=6)
+    h.khoi_chung(ax, khung, sang, zorder=10); h.khoi_chung(ax, [(T, "#B5121B")], sang, zorder=14)
+    for x0, y0, t in ((.25, .545, r"liên kết $\sigma$ trên trục"), (.75, .545, r"ba hàm 2p$_z$"), (.25, .035, r"liên kết $\pi$ ở trên và dưới trục")): f.text(x0, y0, t, fontsize=8, ha="center")
+    for x0, y0, t in ((.01, .96, "(a)"), (.51, .96, "(b)"), (.01, .45, "(c)"), (.51, .45, "(d)")): f.text(x0, y0, t, fontsize=8.5)
+    b = f.add_axes([.53, .03, .46, .41]); b.set_axis_off(); b.set_xlim(-1.1, 10); b.set_ylim(-2.15, 2.5)
     r = 2**.5
     for E, ten, v, e in ((-r, r"$-\sqrt{2}\,t$", (.5, r/2, .5), 2), (0, "$0$", (r/2, 0, -r/2), 1), (r, r"$\sqrt{2}\,t$", (.5, -r/2, .5), 0)):
         b.plot([2.3, 5.0], [E, E], color="k", lw=1.3); b.text(2.0, E, ten, ha="right", va="center", fontsize=8.5)
