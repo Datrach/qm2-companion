@@ -61,7 +61,7 @@ def tabPeriodicTableName():
         v = VI.get(s); t = ten.lower().replace("-", "")
         if v: l = [t, f"({v})"]
         elif rong(t, 7) < w-.7: l = [t]
-        else: l = NGAT[t].split("|")
+        else: l = NGAT.get(t, t).split("|")
         for i, q in enumerate(l): 
             if rong(q, 7) > w-.35: print("rộng:", q, rong(q, 7))
             tx(ax, x+w/2, y+(8.25 if len(l) == 1 else 7.75+2.25*i), q, 7, va="center" if len(l) == 1 else "baseline")

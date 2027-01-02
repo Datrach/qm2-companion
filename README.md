@@ -7,14 +7,17 @@ Bản hiện nay là bản dự thảo, tác giả sẽ kiểm tra lại toàn b
 
 | Thư mục | Nội dung |
 |---|---|
-| `figures/` | Chương trình Python vẽ các hình trong sách. Tên tệp cho biết chương, ví dụ `ch05_hydrogen.py`. Kiểu chữ và màu chung nằm ở `figure_style.py`. Thư mục con `figures/revised/` có bản mới nhất của những hình được vẽ lại và các hình mới, và được dùng thay cho hàm cùng tên ở thư mục ngoài. |
+| `figures/` | Chương trình Python vẽ các hình trong sách. Tên tệp cho biết chương, ví dụ `ch05_hydrogen.py`. Kiểu chữ và màu chung nằm ở `figure_style.py`. Thư mục con `figures/revised/` có bản mới nhất của những hình được vẽ lại và các hình mới, và được dùng thay cho hàm cùng tên ở thư mục ngoài. Trong đó `latest_edits.py` và `ch10_periodic_tables.py` là bản mới nhất. |
 | `figures/ch10_element_data.csv` | Bán kính cộng hoá trị, năng lượng ion hoá, ái lực điện tử, độ âm điện, cấu hình điện tử và nguồn gốc của 118 nguyên tố, kèm nguồn số liệu ở dòng đầu. |
 | `checks/check_answers.py` | Tính lại đáp số bằng số của nhiều bài tập, in theo thứ tự chương. |
 | `simulation/wave-packet-barrier.html` | Mô phỏng một bó sóng gặp hàng rào thế. Mở bằng trình duyệt, không cần cài đặt. |
+| `simulation/cover_orbital_6f.py` | Mô phỏng đã tạo ra hình bìa trước của sách, mỗi chấm là một vị trí của điện tử ở trạng thái 6f của hydrogen. Chọn được trạng thái khác bằng `--n --l --m`. |
+| `simulation/cover_double_slit.py` | Vân giao thoa hai khe hiện dần khi số điện tử tăng, như ở bìa sau. |
+| `simulation/measurement_cloud.py` | Mô phỏng các phép đo vị trí của điện tử trong nguyên tử hydrogen (hình 5.13), so sánh khoảng cách trung bình đo được với lí thuyết. |
 | `images/` | Ảnh của các hình do tác giả vẽ. Hình lấy từ nguồn khác không có ở đây. |
 | `examples/worked-examples.pdf` | 66 ví dụ có lời giải trong sách. |
 | `examples/python/` | Tám chương trình Python ngắn được in trong sách và một chương trình về ma trận của moment động lượng. Tên tệp cho biết chương. |
-| `solutions/exercises-and-solutions.pdf` | Toàn bộ 137 bài tập, nguồn của từng bài và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
+| `solutions/exercises-and-solutions.pdf` | Toàn bộ 136 bài tập, nguồn của từng bài và lời giải. Số của bài tập, công thức và hình trùng với số trong sách. |
 | `ai_tasks/` | Chương trình mẫu cho các khung *Làm việc với AI* của 13 chương, mỗi chương trình in ra các phép tự kiểm tra nêu trong sách. |
 | `teaching/teaching-plan.md` | Lộ trình giảng dạy cho học phần 45 tiết và 60 tiết, thứ tự phụ thuộc của các chương và gợi ý đánh giá. |
 
@@ -27,6 +30,7 @@ Mở [Google Colab](https://colab.research.google.com), tạo một sổ tay m�
 !git clone https://github.com/Datrach/qm2-companion
 %cd qm2-companion
 !python checks/check_answers.py      # in các đáp số để so sánh với lời giải
+!python simulation/cover_orbital_6f.py   # vẽ lại hình bìa, kết quả là tệp orbital_6f_m1.png
 !python figures/ch05_hydrogen.py     # vẽ các hình của chương 5 vào thư mục fig/ch1
 ```
 
