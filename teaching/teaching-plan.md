@@ -6,7 +6,7 @@ Các mục có dấu nhỏ ở cuối tiêu đề trong sách là mục nâng ca
 ## Kiến thức cần có
 
 - Bắt buộc: giải tích nhiều biến và tích phân trong toạ độ cầu, phương trình vi phân tuyến tính bậc hai, số phức, đại số tuyến tính đến trị riêng và chéo hoá, xác suất cơ bản, cơ học và điện từ học đại cương.
-- Dạy bổ trợ trong môn học: tích phân Gauss và biến đổi Fourier ở đầu chương 3, tích Hermite và kí hiệu Dirac ở chương 6. Với các đa thức Hermite, Legendre và Laguerre, sinh viên chỉ cần biết tính trực giao và cách tra bảng.
+- Dạy bổ trợ trong môn học: tích phân Gauss và biến đổi Fourier ở đầu chương 3, tích Hermite và kí hiệu Dirac ở chương 6. Với các đa thức Hermite, Legendre và Laguerre, sinh viên chỉ cần biết tính trực giao và dạng của vài đa thức đầu tiên.
 - Nên có: cơ học Lagrange và Hamilton. Nếu lớp chưa học thì bỏ phần này ở chương 1.
 
 ## Thứ tự phụ thuộc của các chương
@@ -31,11 +31,11 @@ Các mục có dấu nhỏ ở cuối tiêu đề trong sách là mục nâng ca
 | 8 | Chương 5: tách biến, số lượng tử, năng lượng | Nghiệm chi tiết của các phương trình góc | |
 | 9 | Chương 5: hàm bán kính, orbital, nguyên tử giống hydrogen | Lai hoá | Lực hút mạnh hơn, moment động lượng bị dập tắt |
 | 10 | Chương 6: không gian Hilbert, toán tử Hermite, trị riêng, giao hoán tử | Thay đổi hệ cơ sở | Cơ học ma trận và cơ học sóng |
-| 11 | Chương 6: tiên đề 1 đến 5, nguyên lí bất định, hệ hai mức | Giao thoa kế Mach–Zehnder | Hiệu ứng Zeno |
+| 11 | Chương 6: tiên đề 1 đến 5, nguyên lí bất định, hệ hai mức | Phân tử ammonia | Hiệu ứng Zeno |
 | 12 | Chương 7: toán tử bậc thang, Stern–Gerlach, spin 1/2 | Moment động lượng trong toạ độ cầu | Toán tử sinh huỷ, phép quay spin |
 | 13 | Chương 7: cộng moment, spin–quỹ đạo. Chương 8: nhiễu loạn dừng không suy biến | Cộng hưởng từ, hạng phổ | Đối xứng ẩn của nguyên tử hydrogen |
 | 14 | Chương 8: cấu trúc tinh tế (kết quả), biến phân cho helium, ý nghĩa của quy tắc lựa chọn | Hiệu ứng Zeeman, thời gian sống | Cấu trúc siêu tinh tế, dịch chuyển Lamb |
-| 15 | Chương 9: hạt đồng nhất, nguyên lí Pauli, cấu hình điện tử (2 tiết). Chương 11: EPR và Bell (1 tiết) | Chương 10 | Hartree–Fock, chương 12, chương 13 |
+| 15 | Chương 9: hạt đồng nhất, nguyên lí Pauli, cấu hình điện tử (2 tiết). Chương 11: EPR và Bell (1 tiết) | Chương 10, giao thoa kế Mach–Zehnder ở mục 11.1 | Hartree–Fock, chương 12, chương 13 |
 
 Các chương 10, 12 và 13 để sinh viên tự đọc, mỗi nhóm trình bày một bài tập loại V hoặc M.
 Các tiên đề 3, 4 và 5 ở chương 6 cần cho chương 8 nên không cắt.
@@ -53,12 +53,12 @@ Các tiên đề 3, 4 và 5 ở chương 6 cần cho chương 8 nên không cắ
 | 7 | Chương 5: giải phương trình, số lượng tử, năng lượng |
 | 8 | Chương 5: orbital, lai hoá, vấn đáp giữa kì |
 | 9 | Chương 6: toán tử, biểu diễn toạ độ và biểu diễn động lượng |
-| 10 | Chương 6: các tiên đề, nguyên lí bất định, hệ hai mức, giao thoa kế Mach–Zehnder |
+| 10 | Chương 6: các tiên đề, nguyên lí bất định, hệ hai mức |
 | 11 | Chương 7: toán tử bậc thang, spin, cộng moment, tuế sai |
 | 12 | Chương 8: nhiễu loạn dừng, cấu trúc tinh tế, hiệu ứng Zeeman |
 | 13 | Chương 8: nhiễu loạn theo thời gian, ý nghĩa của quy tắc lựa chọn, thời gian sống, biến phân |
 | 14 | Chương 9: hạt đồng nhất, Pauli, helium, ý tưởng của Hartree–Fock, quy tắc Hund. Chương 10: chu kì và điện tích hiệu dụng |
-| 15 | Chương 11: EPR, Bell, mất kết hợp (2 tiết). Chương 12: qubit và viễn tải (1 tiết). Chương 13: các cách giải thích, thảo luận (1 tiết) |
+| 15 | Chương 11: giao thoa kế Mach–Zehnder, EPR, Bell, mất kết hợp (2 tiết). Chương 12: qubit và viễn tải (1 tiết). Chương 13: các cách giải thích, thảo luận (1 tiết) |
 
 ## Gợi ý đánh giá
 
@@ -75,7 +75,7 @@ Vì vậy việc đánh giá dựa vào dự án và vấn đáp, không dựa v
 Các tỉ lệ chỉ là gợi ý, giảng viên điều chỉnh theo quy chế của trường.
 Lời giải của mọi bài tập đều có trong sách.
 Vì vậy, đề dự án cần thay đổi điều kiện, dùng số liệu mới hoặc hỏi thêm một trường hợp giới hạn.
-Khi chọn bài, giảng viên có thể dựa vào ba điểm về triết học, toán học và vật lí ghi ở cuối mỗi bài.
+Khi chọn bài, giảng viên có thể dựa vào ba điểm về triết học, toán học và vật lí ghi ngay sau số của mỗi bài.
 
 Khi vấn đáp, có thể hỏi theo các hướng sau.
 

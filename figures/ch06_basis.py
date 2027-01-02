@@ -152,7 +152,7 @@ def _mz(b, bs2, D1, D2, bom=None):
     _tia(b, (3, 3), (4.3, 3), "k" if cc else XANH, lw=2 if cc else 1.3)
     if D2 != "0 %": _tia(b, (3, 3), (3, 4.2), XANH if ch else DO, "-" if ch else "--")
     else: b.plot([3, 3], [3, 4.2], color=XAM, lw=.7, ls=":")
-    _bs(b, 0, 0, "BS1", .1, -.68); _bs(b, 3, 3, "BS2" if bs2 else "chưa có BS2", *((.62, -.62) if bs2 else (1.35, -.8)), on=bs2)
+    _bs(b, 0, 0, "BS1", .12, -.84); _bs(b, 3, 3, "BS2" if bs2 else "chưa có BS2", *((.62, -.62) if bs2 else (1.35, -.8)), on=bs2)
     _guong(b, 0, 3, "M1", -.65, .35); _guong(b, 3, 0, "M2", .7, -.35)
     b.text(-.32, 1.5, "R", color=XANH, ha="center", va="center"); 
     if not ch: b.text(3.33, 1.45, "T", color=DO, ha="center", va="center")
